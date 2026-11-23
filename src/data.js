@@ -171,6 +171,7 @@ export const itPersonalProjects = [
     tag: "Ứng dụng quản lý",
     title: "CenterX",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    link: "https://centerx-cyan.vercel.app",
     image: "projects/centerx.jpg",
     desc: "Vận hành trung tâm giáo dục ngoài giờ trọn gói: lớp học, điểm danh, học phí, công nợ và cổng thông tin riêng cho phụ huynh.",
     features: [
