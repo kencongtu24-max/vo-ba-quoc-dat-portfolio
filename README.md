@@ -2,7 +2,7 @@
 
 Portfolio của mình — **sinh viên Công nghệ thông tin** tại Đại học Đông Á, định hướng Web & Software Development. Trang gồm thông tin cá nhân, kỹ năng, kinh nghiệm và các dự án phần mềm đã làm.
 
-🔗 **Xem trực tiếp:** [tinyurl.com/voquocdat](https://tinyurl.com/voquocdat) · link gốc: https://kencongtu24-max.github.io/vo-ba-quoc-dat-portfolio/
+🔗 **Xem trực tiếp:** https://vo-ba-quoc-dat-portfolio.vercel.app
 
 ![Trang chủ](docs/screenshots/home.jpg)
 
@@ -47,7 +47,7 @@ Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền t�
 - [React 18](https://react.dev/) + [Vite 5](https://vitejs.dev/)
 - [motion](https://motion.dev/) — hiệu ứng mở / đóng trang chi tiết dự án
 - [simple-icons](https://github.com/simple-icons/simple-icons) — logo công nghệ
-- GitHub Actions + GitHub Pages — tự động build và triển khai
+- [Vercel](https://vercel.com/) — triển khai
 
 ## Cấu trúc thư mục
 
@@ -56,13 +56,11 @@ Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền t�
 │   └── projects/         # Ảnh chụp giao diện các dự án
 ├── docs/screenshots/     # Ảnh dùng trong README
 ├── src/
-│   ├── components/       # Topbar, Profile (đầu trang), ITPart, gallery dự án, trang chi tiết, khối dùng chung (Blocks)...
-│   ├── hooks/            # useTheme
+│   ├── components/       # Topbar, Hero, About, gallery dự án, trang chi tiết, Contact, khối dùng chung (Blocks)...
 │   ├── data.js           # Toàn bộ nội dung: kỹ năng, dự án, liên hệ...
 │   ├── techIcons.js      # Ghép tên công nghệ với logo
 │   ├── App.jsx / App.css # Layout chính và style
 │   └── main.jsx          # Điểm khởi chạy
-└── .github/workflows/deploy.yml
 ```
 
 ## Chạy trên máy
@@ -99,7 +97,11 @@ Các mục khác cũng nằm trong `data.js`: `role` và `headline` (dòng vai t
 
 ## Triển khai
 
-Mỗi lần push lên nhánh `main`, workflow [`deploy.yml`](.github/workflows/deploy.yml) tự build và đăng lên GitHub Pages. Có thể chạy tay trong tab **Actions** (`workflow_dispatch`).
+Trang chạy trên Vercel (project `vo-ba-quoc-dat-portfolio`). Đăng bản mới bằng:
+
+```bash
+vercel deploy --prod
+```
 
 ## Liên hệ
 
