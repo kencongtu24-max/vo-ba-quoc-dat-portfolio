@@ -6,13 +6,18 @@
     <title>Võ Bá Quốc Đạt</title>
     <meta
       name="description"
-      content="Trang cá nhân của Võ Bá Quốc Đạt — sinh viên Công nghệ thông tin tại Đại học Đông Á và Robotics Instructor & Competition Coach. Kỹ năng lập trình, dự án web và thành tích thi đấu Robotics."
+      content="Trang cá nhân của Võ Bá Quốc Đạt — sinh viên Công nghệ thông tin tại Đại học Đông Á, định hướng Web & Software Development. Kỹ năng lập trình và các dự án web đã thực hiện."
     />
     <meta name="author" content="Võ Bá Quốc Đạt" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dela+Gothic+One&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3efe6" />
 
     <!-- Open Graph / Facebook, Zalo, Messenger link preview -->
     <meta property="og:type" content="website" />
@@ -20,7 +25,7 @@
     <meta property="og:title" content="Võ Bá Quốc Đạt — Trang cá nhân" />
     <meta
       property="og:description"
-      content="Sinh viên Công nghệ thông tin & Robotics Instructor. Kỹ năng lập trình, dự án web và thành tích thi đấu Robotics."
+      content="Sinh viên Công nghệ thông tin, định hướng Web & Software Development. Kỹ năng lập trình và các dự án web."
     />
     <meta property="og:image" content="%BASE_URL%og-image.png" />
 
@@ -29,23 +34,9 @@
     <meta name="twitter:title" content="Võ Bá Quốc Đạt — Trang cá nhân" />
     <meta
       name="twitter:description"
-      content="Sinh viên Công nghệ thông tin & Robotics Instructor. Kỹ năng lập trình, dự án web và thành tích thi đấu Robotics."
+      content="Sinh viên Công nghệ thông tin, định hướng Web & Software Development. Kỹ năng lập trình và các dự án web."
     />
     <meta name="twitter:image" content="%BASE_URL%og-image.png" />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("theme");
-          var theme =
-            saved === "light" || saved === "dark"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

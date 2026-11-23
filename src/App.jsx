@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Welcome from "./components/Welcome.jsx";
 import Topbar from "./components/Topbar.jsx";
-import Profile from "./components/Profile.jsx";
-import ITPart from "./components/ITPart.jsx";
-import RoboticsPart from "./components/RoboticsPart.jsx";
+import Hero from "./components/Hero.jsx";
+import About from "./components/About.jsx";
+import ProjectGallery from "./components/ProjectGallery.jsx";
 import ProjectPeek from "./components/ProjectPeek.jsx";
+import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
-import { useTheme } from "./hooks/useTheme.js";
 import "./App.css";
 
 export default function App() {
-  const [theme, toggleTheme] = useTheme();
   const [project, setProject] = useState(null);
   const openerRef = useRef(null);
 
-  // The page renders after the browser looks for the #anchor, so jump to it once mounted (e.g. a shared #robotics link).
+  // The page renders after the browser looks for the #anchor, so jump to it once mounted (e.g. a shared #du-an link).
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
@@ -32,13 +32,15 @@ export default function App() {
 
   return (
     <>
-      <Topbar theme={theme} onToggleTheme={toggleTheme} />
-      <main className="n-page" id="top">
-        <Profile />
-        <ITPart onOpenProject={openProject} />
-        <RoboticsPart />
-        <Footer />
+      <Welcome />
+      <Topbar />
+      <main>
+        <Hero />
+        <About />
+        <ProjectGallery onOpen={openProject} />
+        <Contact />
       </main>
+      <Footer />
       <ProjectPeek project={project} onClose={closeProject} />
       <BackToTop />
     </>

@@ -1,6 +1,6 @@
 # Võ Bá Quốc Đạt — Trang cá nhân
 
-Portfolio giới thiệu hai vai trò của mình: **sinh viên Công nghệ thông tin** tại Đại học Đông Á và **Robotics Instructor & Competition Coach**. Trang gồm thông tin cá nhân, kỹ năng, các dự án phần mềm đã làm và thành tích huấn luyện Robotics.
+Portfolio của mình — **sinh viên Công nghệ thông tin** tại Đại học Đông Á, định hướng Web & Software Development. Trang gồm thông tin cá nhân, kỹ năng, kinh nghiệm và các dự án phần mềm đã làm.
 
 🔗 **Xem trực tiếp:** [tinyurl.com/voquocdat](https://tinyurl.com/voquocdat) · link gốc: https://kencongtu24-max.github.io/vo-ba-quoc-dat-portfolio/
 
@@ -8,16 +8,16 @@ Portfolio giới thiệu hai vai trò của mình: **sinh viên Công nghệ th�
 
 ## Nội dung trang
 
-Toàn bộ nằm trên **một trang**, bố cục theo kiểu trang Notion (lấy cảm hứng từ mẫu *Workfolio*):
+Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền tối, tên chữ đậm cỡ lớn, khung ảnh màu và các hình trang trí hình học.
 
 | Phần | Nội dung |
 |---|---|
-| **Đầu trang** | Ảnh bên trái; bên phải là tên, hai vai trò (bấm để tới phần tương ứng), đoạn giới thiệu và liên hệ (Email, Điện thoại, GitHub, Facebook) |
-| **Thông tin** | Một hàng: ngày sinh, quê quán, nơi ở, học vấn |
-| **💻 Information Technology** (`#it`) | Kỹ năng theo nhóm, kinh nghiệm, gallery dự án cá nhân / nhóm (bấm vào thẻ để mở trang chi tiết), mục tiêu |
-| **🤖 Robotics & STEM** (`#robotics`) | Kỹ năng, hoạt động, kinh nghiệm giảng dạy và huấn luyện, thành tích nhóm theo cấp cuộc thi (khu vực, thành phố, phường), mục tiêu |
-
-Mỗi lĩnh vực mở đầu bằng một khung tiêu đề riêng nên hai phần tách bạch. Link `#it` và `#robotics` dẫn thẳng tới từng phần.
+| **Đầu trang** | Vai trò, tên cỡ lớn, đoạn giới thiệu, nút liên hệ (Email, Điện thoại, nơi ở) và biểu tượng GitHub / Facebook; ảnh chân dung bên phải |
+| **Thông tin** | Ngày sinh, quê quán, học vấn |
+| **Kỹ năng** (`#ky-nang`) | Công nghệ theo nhóm, kèm logo |
+| **Kinh nghiệm** | Những việc đã làm |
+| **Dự án** (`#du-an`) | Gallery dự án cá nhân / nhóm, bấm vào thẻ để mở trang chi tiết |
+| **Mục tiêu** | Khối màu xanh với khẩu hiệu *Build. Learn. Innovate.* |
 
 ### Dự án nổi bật
 
@@ -27,18 +27,18 @@ Mỗi lĩnh vực mở đầu bằng một khung tiêu đề riêng nên hai ph�
 | **FinFlow** | Quản lý chi tiêu cá nhân chạy hoàn toàn trên trình duyệt · [xem website](https://quan-ly-chi-tieu-gilt.vercel.app/#/dashboard) | React, TypeScript, Recharts |
 | **TaskFlow** | Quản lý dự án và công việc, Kanban, phân quyền 4 vai trò | Django 5.2, Bootstrap 5 |
 | **UniManage** | Quản lý sinh viên toàn trường cho 8 vai trò | React 19, Express, Prisma, PostgreSQL |
-| **AcademyHub** | Quản lý trung tâm đào tạo Robotics, có cổng phụ huynh | React, Express, PostgreSQL, Docker Compose |
+| **CenterX** | Quản lý trung tâm giáo dục ngoài giờ, có cổng phụ huynh | React, Express, PostgreSQL, Vercel |
 | **HeritageGo Hội An** | Hướng dẫn viên trực tuyến, thuyết minh 5 ngôn ngữ · [xem website](https://huongdanvien.tuoitredaihocdonga.org.vn) | React 18, Web Audio API, Media Session API |
 
 ![Phần Information Technology](docs/screenshots/projects.jpg)
 
 ## Giao diện
 
-- **Phong cách Notion:** biểu tượng và tiêu đề trang, đường kẻ dưới tiêu đề mục, khối callout nền xám, nhãn màu, thẻ gallery; dùng đúng bảng màu sáng / tối của Notion và font hệ thống.
+- **Phong cách poster:** font [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) (đủ dấu tiếng Việt), tiêu đề chữ in hoa đậm, nút liên hệ dạng viên thuốc có dải màu chuyển, các hình trang trí (ngôi sao, viên thuốc xanh, vòng tròn, chấm bi, nửa vòng chuyển màu).
 - **Gallery dự án:** mỗi thẻ có ảnh chụp giao diện thật (hoặc biểu tượng nếu chưa có ảnh), loại dự án và nhãn "Đang chạy trực tuyến" cho dự án có website.
-- **Trang chi tiết dự án** mở chồng lên trang chính như "peek" của Notion: ảnh bìa, thuộc tính (loại, trạng thái, website, mã nguồn, công nghệ) và danh sách chức năng. Đóng bằng nút ✕, phím Esc hoặc bấm ra ngoài; trên điện thoại trượt lên từ dưới.
+- **Trang chi tiết dự án** mở chồng lên trang chính: ảnh bìa, thuộc tính (loại, trạng thái, website, mã nguồn, công nghệ) và danh sách chức năng. Đóng bằng nút ✕, phím Esc hoặc bấm ra ngoài; trên điện thoại trượt lên từ dưới.
 - **Logo công nghệ** cho nhãn kỹ năng và công nghệ (từ [Simple Icons](https://simpleicons.org/)); logo màu quá tối tự đổi theo màu chữ để đọc được ở cả hai chế độ.
-- **Sáng / tối** theo hệ thống hoặc chọn tay, lưu vào `localStorage`, không chớp sai màu khi tải trang.
+- **Tối (nền than chì) / sáng (nền giấy kem)** theo hệ thống hoặc chọn tay, lưu vào `localStorage`, không chớp sai màu khi tải trang.
 - Hiển thị tốt trên điện thoại (hai cột xếp thành một); tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`).
 - SEO cơ bản: meta description, Open Graph, Twitter Card, favicon.
 
@@ -56,9 +56,9 @@ Mỗi lĩnh vực mở đầu bằng một khung tiêu đề riêng nên hai ph�
 │   └── projects/         # Ảnh chụp giao diện các dự án
 ├── docs/screenshots/     # Ảnh dùng trong README
 ├── src/
-│   ├── components/       # Topbar, Profile (đầu trang), ITPart / RoboticsPart, gallery dự án, trang chi tiết, khối kiểu Notion (Blocks)...
+│   ├── components/       # Topbar, Profile (đầu trang), ITPart, gallery dự án, trang chi tiết, khối dùng chung (Blocks)...
 │   ├── hooks/            # useTheme
-│   ├── data.js           # Toàn bộ nội dung: kỹ năng, dự án, thành tích, liên hệ...
+│   ├── data.js           # Toàn bộ nội dung: kỹ năng, dự án, liên hệ...
 │   ├── techIcons.js      # Ghép tên công nghệ với logo
 │   ├── App.jsx / App.css # Layout chính và style
 │   └── main.jsx          # Điểm khởi chạy
@@ -93,7 +93,7 @@ Mỗi dự án trong `itPersonalProjects` có các trường:
 
 Dự án có `features` mở được trang chi tiết và đứng đầu gallery; dự án chỉ có `tag`, `title`, `desc` hiện thẻ kèm nhãn "Đang cập nhật". Biểu tượng của dự án lấy theo `tag` (`TAG_ICONS` trong [`src/components/ProjectGallery.jsx`](src/components/ProjectGallery.jsx)).
 
-Các mục khác cũng nằm trong `data.js`: `headline` (đoạn giới thiệu ở đầu trang), `roles`, `aboutInfo`, `education`, `contacts`, `achievements`... Riêng `experience` và `goals` chia theo khoá `it` / `robo`, mỗi khoá hiện trong phần của lĩnh vực đó.
+Các mục khác cũng nằm trong `data.js`: `role` và `headline` (dòng vai trò và đoạn giới thiệu ở đầu trang), `aboutInfo`, `location`, `education`, `contacts`, `experience`, `goal`.
 
 **Thêm logo cho công nghệ mới:** thêm một dòng vào `RULES` trong [`src/techIcons.js`](src/techIcons.js), ví dụ `[/^redis/i, siRedis]` (nhớ import `siRedis` từ `simple-icons`). Công nghệ không có logo sẽ chỉ hiện chữ.
 

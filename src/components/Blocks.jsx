@@ -1,89 +1,44 @@
-// Notion-style building blocks shared by every section.
+import { motion } from "motion/react";
 
-// Big banner that opens one of the two fields (IT / Robotics).
-export function PartHeader({ id, icon, title, titleId, desc }) {
+// Fades and lifts its children in the first time they scroll into view.
+export function Reveal({ as = "div", delay = 0, y = 24, className, children, ...rest }) {
+  const Tag = motion[as];
   return (
-    <header className="n-part-header" id={id}>
-      <span className="n-part-icon" aria-hidden="true">
-        {icon}
-      </span>
-      <div>
-        <h2 className="n-part-title" id={titleId}>
-          {title}
-        </h2>
-        <p className="n-hint">{desc}</p>
-      </div>
-    </header>
-  );
-}
-
-export function Heading({ id, children, hint, level = 2 }) {
-  const Tag = `h${level}`;
-  return (
-    <div className={`n-heading n-heading-${level}`} id={id}>
-      <Tag>{children}</Tag>
-      {hint && <p className="n-hint">{hint}</p>}
-      <hr className="n-divider" />
-    </div>
-  );
-}
-
-export function Callout({ icon, children, href, className = "" }) {
-  const body = (
-    <>
-      {icon && (
-        <span className="n-callout-icon" aria-hidden="true">
-          {icon}
-        </span>
-      )}
-      <div className="n-callout-body">{children}</div>
-    </>
-  );
-  if (!href) return <div className={`n-callout ${className}`}>{body}</div>;
-  const external = href.startsWith("http");
-  return (
-    <a
-      className={`n-callout n-callout-link ${className}`}
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
+    <Tag
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      {...rest}
     >
-      {body}
-    </a>
-  );
-}
-
-export function ArrowItem({ children }) {
-  return (
-    <p className="n-arrow-item">
-      <span className="n-arrow" aria-hidden="true">
-        →
-      </span>
       {children}
-    </p>
+    </Tag>
   );
 }
 
-// Icon, role and place are optional; without them only the bullet points show.
-export function ExperienceCallout({ e }) {
-  return (
-    <Callout icon={e.icon}>
-      {e.role && <strong>{e.role}</strong>}
-      {e.place && <span className="n-sub">{e.place}</span>}
-      <ul className="n-bullets">
-        {e.points.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
-    </Callout>
-  );
-}
+// Hand-drawn squiggle used under section titles.
+export const Scribble = ({ className = "x-scribble" }) => (
+  <svg className={className} viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M2 9c18-6 34-6 52-1s34 5 52 0 34-6 52-1 34 5 60-2" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+  </svg>
+);
 
-export function GoalCallout({ goal }) {
+// Section opener: a handwritten kicker on a red rule, then the big title.
+export function SectionHead({ kicker, title, subtitle, id }) {
   return (
-    <Callout icon="🎯">
-      <strong>{goal.tagline}</strong>
-      <span>{goal.text}</span>
-    </Callout>
+    <Reveal as="header" className="x-head">
+      {kicker && (
+        <p className="x-kicker">
+          <span aria-hidden="true" />
+          {kicker}
+        </p>
+      )}
+      <h2 className="x-title" id={id}>
+        {title}
+      </h2>
+      <Scribble />
+      {subtitle && <p className="x-subtitle">{subtitle}</p>}
+    </Reveal>
   );
 }

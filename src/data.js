@@ -1,17 +1,16 @@
-export const roles = [
-  { key: "it", icon: "💻", label: "Information Technology Student", target: "it" },
-  { key: "robo", icon: "🤖", label: "Robotics Instructor & Competition Coach", target: "robotics" },
-];
+export const role = "Information Technology Student";
 
 // Short intro shown under the name at the top of the page.
 export const headline =
-  "Sinh viên Công nghệ Thông tin tại Trường Đại học Đông Á, định hướng Web & Software Development. Tự xây dựng ứng dụng web từ phân tích yêu cầu, thiết kế, lập trình đến triển khai thực tế; đồng thời giảng dạy và huấn luyện đội tuyển Robotics.";
+  "Sinh viên Công nghệ Thông tin tại Trường Đại học Đông Á, định hướng Web & Software Development. Tự xây dựng ứng dụng web từ phân tích yêu cầu, thiết kế, lập trình đến triển khai thực tế.";
 
 export const aboutInfo = [
   { icon: "🎂", label: "Ngày sinh", value: "02/11/2004" },
   { icon: "📍", label: "Quê quán", value: "Hà Tĩnh" },
-  { icon: "🏠", label: "Nơi ở hiện tại", value: "Đà Nẵng" },
 ];
+
+// Shown as a pill beside email and phone in the header.
+export const location = "Đà Nẵng";
 
 export const education = [
   { title: "Đại học Đông Á – Đà Nẵng", detail: "Ngành Công nghệ thông tin · Khóa K25" },
@@ -45,7 +44,7 @@ export const itPersonalProjects = [
     title: "PersonalAIAgentPro",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
     image: "projects/personalaiagentpro.jpg",
-    desc: "Aether — trợ lý AI cá nhân gom trò chuyện AI, AI Agent, kiến thức, công việc, dự án và hỗ trợ lập trình vào một nơi, trên dữ liệu của chính người dùng.",
+    desc: "Aether — trợ lý AI cá nhân gom trò chuyện, AI Agent, kho kiến thức và công việc vào một nơi, trên dữ liệu của chính bạn.",
     features: [
       "AI Chat stream câu trả lời, tự tìm trong kiến thức cá nhân (RAG) và trích nguồn tới đúng đoạn, mục và số trang.",
       "AI Agent lập kế hoạch và gọi công cụ tạo / sửa việc, dự án, kiến thức; mỗi hành động ghi dữ liệu đều chờ người dùng duyệt.",
@@ -76,23 +75,40 @@ export const itPersonalProjects = [
       "GitHub Actions",
     ],
   },
-  { tag: "Ứng dụng AI", title: "AIStudyAssistant", desc: "Trợ lý học tập tích hợp AI." },
+  {
+    tag: "Ứng dụng AI",
+    title: "AIStudyAssistant",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    desc: "Biến tài liệu học thành gia sư riêng: hỏi đáp có trích nguồn, tóm tắt, quiz, flashcard và kế hoạch ôn thi do AI soạn.",
+    features: [
+      "AI Chat hỏi đáp trên tài liệu đã tải lên (RAG), trích dẫn nguồn và chọn mức độ giải thích.",
+      "Tải PDF, DOCX, TXT / Markdown: tự trích văn bản, chia đoạn, tạo embedding và lưu vào Qdrant.",
+      "Tóm tắt tài liệu dài theo kiểu map-reduce.",
+      "Sinh câu hỏi trắc nghiệm, chấm điểm, giải thích đáp án và gắn nhãn chủ đề.",
+      "Flashcard tự tạo, ôn tập lặp lại ngắt quãng theo hệ Leitner 5 hộp.",
+      "Kế hoạch học theo ngày từ mục tiêu, hạn thi, số giờ mỗi ngày và tài liệu.",
+      "Theo dõi chuỗi ngày học, điểm trung bình, thẻ đã thuộc; phân tích điểm mạnh / yếu theo chủ đề kèm lời khuyên.",
+      "Tìm kiếm lai ngữ nghĩa + từ khoá; gia sư AI giải thích một khái niệm ở 3 mức từ cơ bản đến nâng cao.",
+    ],
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "NestJS", "TypeORM", "MySQL", "Qdrant", "Claude API", "Voyage AI", "RAG", "JWT", "Docker Compose"],
+  },
   {
     tag: "Ứng dụng quản lý",
     title: "FinFlow",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    desc: "Ứng dụng quản lý chi tiêu cá nhân chạy hoàn toàn trên trình duyệt; dữ liệu lưu cục bộ, không gửi đi đâu.",
+    desc: "Quản lý chi tiêu gọn như một tờ lịch bóc: ngân sách, mục tiêu tiết kiệm, báo cáo trực quan — dữ liệu chỉ nằm trên máy bạn.",
     link: "https://quan-ly-chi-tieu-gilt.vercel.app/#/dashboard",
     image: "projects/finflow.jpg",
     features: [
+      "Trang Tổng quan dạng lịch bóc: số đã chi hôm nay, lịch tháng tô màu theo mức chi, nhận xét nhanh về chi tiêu.",
+      "Tổng quan số dư, thu nhập, chi tiêu, tiết kiệm; biểu đồ 6 tháng, ngân sách và các khoản sắp tới.",
+      "Thêm, sửa, xoá thu – chi có hoàn tác; lịch sử giao dịch tìm kiếm không dấu, lọc và sắp xếp.",
       "Danh mục tuỳ chỉnh biểu tượng, màu; ngân sách theo tháng và theo danh mục, cảnh báo sắp hết / vượt.",
       "Chi cố định hằng tuần / tháng / năm, tự ghi nhận giao dịch khi đến hạn.",
       "Báo cáo theo ngày, tháng, danh mục, so sánh với kỳ trước; mỗi biểu đồ có dạng bảng đi kèm.",
       "Tìm kiếm nhanh ⌘K, giao diện sáng / tối, xuất CSV, PDF, JSON để sao lưu và khôi phục.",
       "Nhiều tài khoản (tiền mặt, ngân hàng, ví điện tử, thẻ), chuyển tiền giữa các tài khoản.",
       "Mục tiêu tiết kiệm: nạp / rút, theo dõi tiến độ, tính số tiền cần góp mỗi tháng.",
-      "Tổng quan số dư, thu nhập, chi tiêu, tiết kiệm; biểu đồ 6 tháng, ngân sách và các khoản sắp tới.",
-      "Thêm, sửa, xoá thu – chi có hoàn tác; lịch sử giao dịch tìm kiếm không dấu, lọc và sắp xếp.",
     ],
     tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "localStorage"],
   },
@@ -101,7 +117,8 @@ export const itPersonalProjects = [
     title: "TaskFlow",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
     image: "projects/taskflow.jpg",
-    desc: "Hệ thống quản lý dự án và công việc trực tuyến, phân quyền theo vai trò trong từng dự án.",
+    desc: "Quản lý dự án nhóm với bảng Kanban kéo – thả, phân quyền 4 vai trò và thông báo qua email mỗi khi công việc thay đổi.",
+    link: "https://taskflow-seven-wine.vercel.app",
     features: [
       "Bảng Kanban kéo – thả, tự báo khi người khác vừa cập nhật; lịch công việc theo hạn chót.",
       "Phân quyền 4 vai trò: Chủ dự án, Quản lý, Thành viên, Người xem.",
@@ -112,19 +129,21 @@ export const itPersonalProjects = [
       "Xuất công việc ra CSV, giao diện sáng / tối, API JSON chỉ đọc và trang quản trị Django.",
       "Đăng ký, đăng nhập, hồ sơ cá nhân; trang tổng quan với thống kê cá nhân.",
     ],
-    tools: ["Python", "Django 5.2", "Bootstrap 5", "Django Admin", "JSON API", "Django Test"],
+    tools: ["Python", "Django 5.2", "Bootstrap 5", "PostgreSQL", "Django Admin", "JSON API", "Django Test", "Vercel", "Vercel Blob"],
   },
   {
     tag: "Ứng dụng quản lý",
     title: "UniManage",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    desc: "Hệ thống quản lý sinh viên cấp toàn trường cho 8 vai trò, từ Phòng Đào tạo, Phòng CTSV, Khoa, Cố vấn học tập, Giảng viên đến Cán bộ lớp và Sinh viên; mỗi vai trò thấy và thao tác đúng phạm vi của mình.",
+    desc: "Quản lý sinh viên toàn trường cho 8 vai trò — đăng ký học phần, điểm, chuyên cần, học bổng — mỗi người chỉ thấy đúng phạm vi của mình.",
+    link: "https://quan-ly-sinh-vien-toan-truong.vercel.app",
     image: "projects/unimanage.jpg",
     features: [
       "Đăng ký học phần tự phục vụ: kiểm tra trùng môn, trùng lịch, môn tiên quyết, tín chỉ và sĩ số trong transaction.",
       "Nhập điểm thành phần, tự tính điểm tổng kết, điểm chữ, GPA theo cấu hình; khoá điểm theo học phần.",
       "Chuyên cần theo buổi, thời khoá biểu, lịch thi; cảnh báo học vụ quét tự động theo ngưỡng cấu hình.",
       "Rèn luyện, khen thưởng, kỷ luật, học bổng, hoạt động; đơn từ qua nhiều bước duyệt, lưu lịch sử.",
+      "Phân quyền kiểm tra ở backend theo phạm vi dữ liệu (toàn trường, khoa, lớp, học phần, cá nhân), có bộ kiểm thử phân quyền.",
       "Dashboard và báo cáo theo vai trò, xuất Excel, in PDF; nhật ký hoạt động, sao lưu / khôi phục cấu hình.",
       "Quản lý khoa, ngành, khoá, lớp, giảng viên, môn học (có môn tiên quyết); nhập / xuất Excel có kiểm tra trùng.",
       "Hồ sơ sinh viên nhiều tab, tìm kiếm, lọc, chuyển lớp / ngành / trạng thái có lịch sử, in hồ sơ A4.",
@@ -150,15 +169,16 @@ export const itPersonalProjects = [
   },
   {
     tag: "Ứng dụng quản lý",
-    title: "AcademyHub",
+    title: "CenterX",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    image: "projects/academyhub.jpg",
-    desc: "Hệ thống quản lý trung tâm đào tạo Robotics: lớp học, học viên, giáo viên, học phí và cổng thông tin cho phụ huynh.",
+    image: "projects/centerx.jpg",
+    desc: "Vận hành trung tâm giáo dục ngoài giờ trọn gói: lớp học, điểm danh, học phí, công nợ và cổng thông tin riêng cho phụ huynh.",
     features: [
       "Điểm danh theo buổi: tự cộng buổi đã dạy, tính % chuyên cần, vắng thì tạo yêu cầu học bù và báo phụ huynh.",
       "Cổng phụ huynh: lịch học, điểm danh, học bạ, ảnh lớp, học phí và nhắn tin với giáo viên.",
       "Học phí: gói học, hoá đơn, công nợ tự tính quá hạn, thu nhiều lần, in phiếu thu; sổ thu – chi theo tháng, xuất CSV.",
       "Phân quyền 5 vai trò (Admin, Quản lý, Giáo viên, Tư vấn viên, Phụ huynh), kiểm tra quyền ở server; nhật ký thao tác trước / sau.",
+      "Bảo mật: mật khẩu bcrypt, JWT trong cookie httpOnly, giới hạn đăng nhập sai, bắt đổi mật khẩu lần đầu.",
       "Lịch làm việc theo tuần (lịch dạy, ca làm, lịch hẹn), tự sinh các buổi còn lại của lớp theo lịch cố định.",
       "Chuyển học viên học thử thành học viên chính thức: tạo hồ sơ, xếp lớp và hoá đơn học phí.",
       "Báo cáo học viên, chuyển đổi học thử, chuyên cần, thu – chi, công nợ, giờ dạy; sao lưu CSDL tự động hằng ngày.",
@@ -174,16 +194,47 @@ export const itPersonalProjects = [
       "bcrypt",
       "Docker Compose",
       "Caddy",
+      "Vercel",
+      "Neon",
       "Node Test Runner",
     ],
   },
-  { tag: "Ứng dụng quản lý", title: "ClassHub", desc: "Website quản lý lớp học." },
-  { tag: "Nền tảng học tập", title: "EduLearn", desc: "Website cung cấp khóa học trực tuyến." },
+  {
+    tag: "Ứng dụng quản lý",
+    title: "ClassHub",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    desc: "Sổ chủ nhiệm điện tử: điểm rèn luyện, thi đua tổ, vi phạm và báo bài, đồng bộ tức thì trên mọi thiết bị.",
+    features: [
+      "Tổng quan tháng: điểm, xếp hạng tổ và xếp loại rèn luyện tính lại trực tiếp từ từng giao dịch điểm.",
+      "Nhập điểm tuần, thi đua theo tổ, theo dõi vi phạm và rèn luyện cá nhân.",
+      "Theo dõi học tập, thời khoá biểu và báo bài cho học sinh.",
+      "Đồng bộ thời gian thực nhiều thiết bị bằng Cloud Firestore; báo rõ khi chưa kết nối cơ sở dữ liệu.",
+      "Tài khoản giáo viên chủ nhiệm, ban cán sự, khách / phụ huynh với quy tắc bảo mật Firestore theo vai trò.",
+      "Biểu đồ thống kê, nhập / xuất Excel, cài đặt lớp và logo lớp.",
+    ],
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "Cloud Firestore", "React Router", "Recharts", "Excel"],
+  },
+  {
+    tag: "Nền tảng học tập",
+    title: "CodeForge",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/codeforge.jpg",
+    desc: "Nền tảng khoá học trực tuyến cho Quản trị viên, Giảng viên và Học viên: học theo bài, đánh giá, thống kê trên REST API thật.",
+    features: [
+      "Học viên: khám phá, tìm kiếm và đăng ký khoá học, lưu yêu thích, học theo từng bài và đánh dấu hoàn thành.",
+      "Đánh giá và bình luận khoá học; hồ sơ cá nhân với thống kê học tập / giảng dạy.",
+      "Giảng viên: tạo, sửa, xoá khoá học của mình, quản lý nội dung bài học, xem học viên đăng ký kèm biểu đồ.",
+      "Quản trị viên: quản lý khoá học, danh mục, người dùng; dashboard xu hướng đăng ký và top khoá học; xuất CSV.",
+      "Tìm kiếm toàn cục ở thanh trên cùng; route được bảo vệ theo vai trò.",
+      "Đăng nhập JWT, mật khẩu mã hoá bcrypt; phân quyền kiểm tra cả ở API.",
+    ],
+    tools: ["React 19", "Vite", "Ant Design", "React Router", "Recharts", "Node.js", "Express", "Prisma", "PostgreSQL", "JWT", "bcrypt", "Docker Compose"],
+  },
   {
     tag: "Website giới thiệu",
     title: "HeritageGo Hội An",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    desc: "Hướng dẫn viên trực tuyến cho Làng gốm Thanh Hà và Làng rau Trà Quế — Công trình thanh niên Chuyển đổi số của Đoàn Thanh niên Trường Đại học Đông Á và Đoàn Thanh niên Phường Hội An Tây.",
+    desc: "Hướng dẫn viên thuyết minh 5 ngôn ngữ cho Làng gốm Thanh Hà và Làng rau Trà Quế — công trình Chuyển đổi số của tuổi trẻ ĐH Đông Á.",
     link: "https://huongdanvien.tuoitredaihocdonga.org.vn",
     image: "projects/heritagego.jpg",
     features: [
@@ -202,86 +253,6 @@ export const itPersonalProjects = [
 // Team projects: add { tag, title, desc } here; when empty, "Sắp ra mắt" is shown.
 export const itTeamProjects = [];
 
-export const roboSkills = [
-  "Robocode",
-  "RoboSim",
-  "Robocon",
-  "Robot Assembly",
-  "Robot Programming",
-  "3D Design / 3D Printing",
-  "Competition Strategy",
-];
-
-export const roboActivities = [
-  { icon: "🎓", label: "Đào tạo Robotics" },
-  { icon: "🧑‍🏫", label: "Robotics 1 vs 1" },
-  { icon: "🏆", label: "Huấn luyện thi đấu" },
-  { icon: "🗺️", label: "Thiết kế sa bàn" },
-  { icon: "🖨️", label: "Thiết kế / in khung 3D" },
-  { icon: "💻", label: "Xây dựng & tối ưu Code & Robot" },
-];
-
-export const roboExperience = [
-  "Trực tiếp giảng dạy và huấn luyện học viên lắp ráp, lập trình, điều khiển và tối ưu robot từ cơ bản đến nâng cao.",
-  "Hướng dẫn lập trình trên Robosim, Robocode và môi trường kéo – thả; xây dựng chương trình điều khiển chuyển động, xoay góc, cảm biến, gắp và phân loại vật thể.",
-  "Hướng dẫn sử dụng Color Sensor, phân tích và sửa lỗi chương trình, tối ưu code nhằm nâng cao tốc độ, độ chính xác và tính ổn định của robot.",
-  "Trực tiếp huấn luyện đội tuyển luyện đề, thi thử và thi đấu, xây dựng chiến thuật, phương án xử lý bài và điều chỉnh robot theo từng sa bàn.",
-  "Theo dõi tiến độ, đánh giá năng lực và hỗ trợ học viên phát triển tư duy logic, thuật toán và kỹ năng giải quyết vấn đề.",
-  "Đồng hành cùng các đội tuyển tham gia các giải Robotics, Robocode, RoboSim, đạt nhiều thành tích cao tại các cuộc thi cấp địa phương, thành phố Đà Nẵng và khu vực Miền Trung.",
-];
-
-// Grouped by competition level, then event; each award's `tier` picks its medal and colour.
-export const achievements = [
-  {
-    icon: "🏟️",
-    level: "Khu vực Miền Trung",
-    events: [
-      {
-        name: "Vòng loại Khu vực Miền Trung, bảng R1",
-        awards: [
-          { tier: "gold", title: "Vô Địch", count: "1 đội" },
-          { tier: "bronze", title: "Giải Ba", count: "1 đội" },
-          { tier: "encourage", title: "Giải Khuyến Khích", count: "1 đội" },
-        ],
-      },
-    ],
-  },
-  {
-    icon: "🏙️",
-    level: "Thành phố Đà Nẵng",
-    events: [
-      {
-        name: "Chung kết Robotics Thành phố Đà Nẵng, bảng R1",
-        awards: [
-          { tier: "gold", title: "Vô Địch", count: "1 đội" },
-          { tier: "silver", title: "Giải Nhì", count: "2 đội" },
-        ],
-      },
-      {
-        name: "Các cuộc thi RoboSim / Robocode Thành phố Đà Nẵng",
-        awards: [
-          { tier: "bronze", title: "Giải Ba", count: "Nhiều đội" },
-          { tier: "encourage", title: "Giải Khuyến Khích", count: "Nhiều đội" },
-        ],
-      },
-    ],
-  },
-  {
-    icon: "🏘️",
-    level: "Cấp phường",
-    events: [
-      {
-        name: "Vòng loại Robocode — Phường Ngũ Hành Sơn, bảng R1",
-        awards: [{ tier: "gold", title: "Giải Nhất", count: "1 đội" }],
-      },
-      {
-        name: "Ngày hội STEM — Phường Hòa Khánh, bảng R1",
-        awards: [{ tier: "gold", title: "Giải Nhất", count: "1 đội" }],
-      },
-    ],
-  },
-];
-
 export const contacts = [
   { label: "Email", value: "vquocdat.tech@gmail.com", href: "mailto:vquocdat.tech@gmail.com", icon: "mail" },
   { label: "Điện thoại", value: "0364 009 204", href: "tel:0364009204", icon: "phone" },
@@ -289,26 +260,12 @@ export const contacts = [
   { label: "Facebook", value: "Quốc Đạt", href: "https://web.facebook.com/w.daw.04/", icon: "facebook" },
 ];
 
-// Keyed by field: `it` and `robo` each render in their own part of the page.
-export const experience = {
-  robo: {
-    points: roboExperience,
-  },
-  it: {
-    points: [
-      "Tự xây dựng các ứng dụng web hoàn chỉnh từ thiết kế, frontend, backend đến triển khai: trợ lý AI, quản lý chi tiêu, quản lý dự án, quản lý sinh viên, quản lý trung tâm đào tạo.",
-      "Thực hiện HeritageGo Hội An — công trình thanh niên Chuyển đổi số, thuyết minh 5 ngôn ngữ cho hai làng nghề.",
-    ],
-  },
-};
+export const experience = [
+  "Tự xây dựng các ứng dụng web hoàn chỉnh từ thiết kế, frontend, backend đến triển khai: trợ lý AI, quản lý chi tiêu, quản lý dự án, quản lý sinh viên, quản lý trung tâm đào tạo.",
+  "Thực hiện HeritageGo Hội An — công trình thanh niên Chuyển đổi số, thuyết minh 5 ngôn ngữ cho hai làng nghề.",
+];
 
-export const goals = {
-  it: {
-    tagline: "Build. Learn. Innovate.",
-    text: "Tập trung phát triển Web Development & Software Engineering, hướng đến trở thành một Software Developer chuyên nghiệp, luôn sẵn sàng khám phá công nghệ mới và tạo ra những giải pháp thông minh, hiệu quả và có giá trị.",
-  },
-  robo: {
-    tagline: "Design. Program. Compete.",
-    text: "Hướng đến xây dựng những robot thông minh, tối ưu và sáng tạo, đồng thời chia sẻ kiến thức và đồng hành cùng học sinh trong quá trình học tập, sáng tạo và chinh phục các cuộc thi Robotics.",
-  },
+export const goal = {
+  tagline: "Build. Learn. Innovate.",
+  text: "Tập trung phát triển Web Development & Software Engineering, hướng đến trở thành một Software Developer chuyên nghiệp, luôn sẵn sàng khám phá công nghệ mới và tạo ra những giải pháp thông minh, hiệu quả và có giá trị.",
 };
