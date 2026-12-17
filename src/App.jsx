@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import Welcome from "./components/Welcome.jsx";
 import Topbar from "./components/Topbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import ProjectGallery from "./components/ProjectGallery.jsx";
+import Stack from "./components/Stack.jsx";
 import ProjectPeek from "./components/ProjectPeek.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
@@ -32,12 +32,12 @@ export default function App() {
 
   return (
     <>
-      <Welcome />
       <Topbar />
       <main>
         <Hero />
         <About />
         <ProjectGallery onOpen={openProject} />
+        <Stack />
         <Contact />
       </main>
       <Footer />

@@ -2,9 +2,10 @@ import { ICONS } from "./icons.jsx";
 import { useEffect, useState } from "react";
 
 export const LINKS = [
-  { id: "trang-chu", label: "Trang chủ" },
+  { id: "trang-chu", label: "Hôm nay" },
   { id: "gioi-thieu", label: "Giới thiệu" },
   { id: "du-an", label: "Dự án" },
+  { id: "cong-nghe", label: "Công nghệ" },
   { id: "lien-he", label: "Liên hệ" },
 ];
 
@@ -34,15 +35,17 @@ export default function Topbar() {
   }, []);
 
   return (
-    <header className={`x-topbar${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
-      <div className="x-topbar-inner">
-        <a className="x-logo" href="#trang-chu" aria-label="Về đầu trang">
+    <header className={`c-topbar${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
+      <div className="c-topbar-inner">
+        <a className="c-logo" href="#trang-chu" aria-label="Về đầu trang">
+          <span className="c-logo-mark" aria-hidden="true">
+            {new Date().getDate()}
+          </span>
           Quốc Đạt
-          <small aria-hidden="true">Portfolio</small>
         </a>
         <button
           type="button"
-          className="x-menu-btn"
+          className="c-menu-btn"
           aria-expanded={menuOpen}
           aria-controls="main-nav"
           aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
@@ -51,7 +54,7 @@ export default function Topbar() {
           <span />
           <span />
         </button>
-        <nav className="x-nav" id="main-nav" aria-label="Điều hướng chính">
+        <nav className="c-nav" id="main-nav" aria-label="Điều hướng chính">
           {LINKS.map((l) => (
             <a
               key={l.id}
@@ -63,8 +66,8 @@ export default function Topbar() {
             </a>
           ))}
         </nav>
-        <a className="x-btn x-btn-outline x-topbar-cta" href="#lien-he">
-          Liên hệ ngay <span aria-hidden="true">{ICONS.arrow}</span>
+        <a className="c-btn c-btn-ink c-topbar-cta" href="#lien-he">
+          Hẹn gặp <span aria-hidden="true">{ICONS.arrow}</span>
         </a>
       </div>
     </header>

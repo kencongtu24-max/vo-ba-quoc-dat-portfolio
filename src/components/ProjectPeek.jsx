@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import TechLogo from "./TechLogo.jsx";
 import { ICONS } from "./icons.jsx";
-import { projectIcon } from "./ProjectGallery.jsx";
 
 function Property({ label, children }) {
   return (
@@ -25,9 +24,7 @@ function ExternalLink({ href, children }) {
 function PeekHeading({ project }) {
   return (
     <>
-      <span className="n-peek-icon" aria-hidden="true">
-        {projectIcon(project)}
-      </span>
+      <span className="n-peek-kicker">{project.tag}</span>
       <h2 id="peek-title" className="n-peek-title">
         {project.title}
       </h2>
@@ -36,7 +33,7 @@ function PeekHeading({ project }) {
   );
 }
 
-// Notion's "center peek": the project opens as a page over the main one.
+// The project opens as a full sheet laid over the page.
 export default function ProjectPeek({ project, onClose }) {
   const closeRef = useRef(null);
 

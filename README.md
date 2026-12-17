@@ -8,16 +8,15 @@ Portfolio của mình — **sinh viên Công nghệ thông tin** tại Đại h�
 
 ## Nội dung trang
 
-Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền tối, tên chữ đậm cỡ lớn, khung ảnh màu và các hình trang trí hình học.
+Toàn bộ nằm trên **một trang**, phong cách **lịch bóc**: giấy báo màu kem, mực đen và màu đỏ của tờ lịch treo tường Việt Nam. Mỗi mục là một "tờ" được đánh số.
 
 | Phần | Nội dung |
 |---|---|
-| **Đầu trang** | Vai trò, tên cỡ lớn, đoạn giới thiệu, nút liên hệ (Email, Điện thoại, nơi ở) và biểu tượng GitHub / Facebook; ảnh chân dung bên phải |
-| **Thông tin** | Ngày sinh, quê quán, học vấn |
-| **Kỹ năng** (`#ky-nang`) | Công nghệ theo nhóm, kèm logo |
-| **Kinh nghiệm** | Những việc đã làm |
-| **Dự án** (`#du-an`) | Gallery dự án cá nhân / nhóm, bấm vào thẻ để mở trang chi tiết |
-| **Mục tiêu** | Khối màu xanh với khẩu hiệu *Build. Learn. Innovate.* |
+| **Hôm nay** (`#trang-chu`) | Tên cỡ lớn, vai trò, nút liên hệ, số dự án / công nghệ; bên phải là cuốn lịch bóc treo đinh, mở đúng ngày hôm nay |
+| **01 · Giới thiệu** (`#gioi-thieu`) | Ảnh chân dung, lý lịch (ngày sinh, quê quán, nơi ở, học vấn), những việc đã làm, khẩu hiệu *Build. Learn. Innovate.* |
+| **02 · Dự án** (`#du-an`) | Mỗi dự án một tờ lịch: số thứ tự, loại, ảnh giao diện, mô tả; bấm "Chi tiết" để mở trang chi tiết |
+| **03 · Công nghệ** (`#cong-nghe`) | Bảng công nghệ theo nhóm, kèm logo |
+| **04 · Liên hệ** (`#lien-he`) | Danh sách liên hệ và "phiếu hẹn" mở ứng dụng email với lời nhắn đã điền sẵn |
 
 ### Dự án nổi bật
 
@@ -30,22 +29,22 @@ Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền t�
 | **CenterX** | Quản lý trung tâm giáo dục ngoài giờ, có cổng phụ huynh | React, Express, PostgreSQL, Vercel |
 | **HeritageGo Hội An** | Hướng dẫn viên trực tuyến, thuyết minh 5 ngôn ngữ · [xem website](https://huongdanvien.tuoitredaihocdonga.org.vn) | React 18, Web Audio API, Media Session API |
 
-![Phần Information Technology](docs/screenshots/projects.jpg)
+![Phần Dự án](docs/screenshots/projects.jpg)
 
 ## Giao diện
 
-- **Phong cách poster:** font [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) (đủ dấu tiếng Việt), tiêu đề chữ in hoa đậm, nút liên hệ dạng viên thuốc có dải màu chuyển, các hình trang trí (ngôi sao, viên thuốc xanh, vòng tròn, chấm bi, nửa vòng chuyển màu).
-- **Gallery dự án:** mỗi thẻ có ảnh chụp giao diện thật (hoặc biểu tượng nếu chưa có ảnh), loại dự án và nhãn "Đang chạy trực tuyến" cho dự án có website.
+- **Lịch bóc:** tờ lịch ở đầu trang hiện ngày hôm nay (thứ, số tuần, âm lịch, ngày can chi) cùng một dòng ghi chú về mình. Bấm vào tờ lịch để bóc sang ngày tiếp theo, mỗi tờ một ghi chú khác; ngày 02/11 hiện lời chúc sinh nhật. Chủ nhật in số đỏ như lịch thật.
+- **Âm lịch** tính ngay trên trình duyệt theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam ([`src/lunar.js`](src/lunar.js)).
+- **Chữ:** [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) cho số và tiêu đề, [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) cho nội dung, [Newsreader](https://fonts.google.com/specimen/Newsreader) nghiêng cho lời chú thích, đều đủ dấu tiếng Việt.
 - **Trang chi tiết dự án** mở chồng lên trang chính: ảnh bìa, thuộc tính (loại, trạng thái, website, mã nguồn, công nghệ) và danh sách chức năng. Đóng bằng nút ✕, phím Esc hoặc bấm ra ngoài; trên điện thoại trượt lên từ dưới.
-- **Logo công nghệ** cho nhãn kỹ năng và công nghệ (từ [Simple Icons](https://simpleicons.org/)); logo màu quá tối tự đổi theo màu chữ để đọc được ở cả hai chế độ.
-- **Tối (nền than chì) / sáng (nền giấy kem)** theo hệ thống hoặc chọn tay, lưu vào `localStorage`, không chớp sai màu khi tải trang.
-- Hiển thị tốt trên điện thoại (hai cột xếp thành một); tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`).
+- **Logo công nghệ** lấy từ [Simple Icons](https://simpleicons.org/); logo màu quá tối tự đổi theo màu chữ để dễ đọc.
+- Hiển thị tốt trên điện thoại; tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`), kể cả hiệu ứng bóc lịch.
 - SEO cơ bản: meta description, Open Graph, Twitter Card, favicon.
 
 ## Công nghệ sử dụng
 
 - [React 18](https://react.dev/) + [Vite 5](https://vitejs.dev/)
-- [motion](https://motion.dev/) — hiệu ứng mở / đóng trang chi tiết dự án
+- [motion](https://motion.dev/) — hiệu ứng bóc lịch, mở / đóng trang chi tiết dự án
 - [simple-icons](https://github.com/simple-icons/simple-icons) — logo công nghệ
 - [Vercel](https://vercel.com/) — triển khai
 
@@ -56,7 +55,8 @@ Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền t�
 │   └── projects/         # Ảnh chụp giao diện các dự án
 ├── docs/screenshots/     # Ảnh dùng trong README
 ├── src/
-│   ├── components/       # Topbar, Hero, About, gallery dự án, trang chi tiết, Contact, khối dùng chung (Blocks)...
+│   ├── components/       # Topbar, Hero (lịch bóc), About, ProjectGallery, Stack, ProjectPeek, Contact, Blocks...
+│   ├── lunar.js          # Đổi ngày dương sang âm lịch
 │   ├── data.js           # Toàn bộ nội dung: kỹ năng, dự án, liên hệ...
 │   ├── techIcons.js      # Ghép tên công nghệ với logo
 │   ├── App.jsx / App.css # Layout chính và style
@@ -89,7 +89,7 @@ Mỗi dự án trong `itPersonalProjects` có các trường:
 | `features` | Danh sách chức năng, hiện trong trang chi tiết |
 | `tools` | Công nghệ, hiện trong trang chi tiết |
 
-Dự án có `features` mở được trang chi tiết và đứng đầu gallery; dự án chỉ có `tag`, `title`, `desc` hiện thẻ kèm nhãn "Đang cập nhật". Biểu tượng của dự án lấy theo `tag` (`TAG_ICONS` trong [`src/components/ProjectGallery.jsx`](src/components/ProjectGallery.jsx)).
+Dự án có `features` mở được trang chi tiết. Dự án có `image` đứng đầu; dự án chưa có ảnh hiện số thứ tự lớn thay cho ảnh.
 
 Các mục khác cũng nằm trong `data.js`: `role` và `headline` (dòng vai trò và đoạn giới thiệu ở đầu trang), `aboutInfo`, `location`, `education`, `contacts`, `experience`, `goal`.
 

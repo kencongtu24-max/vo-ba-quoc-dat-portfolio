@@ -17,28 +17,20 @@ export function Reveal({ as = "div", delay = 0, y = 24, className, children, ...
   );
 }
 
-// Hand-drawn squiggle used under section titles.
-export const Scribble = ({ className = "x-scribble" }) => (
-  <svg className={className} viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M2 9c18-6 34-6 52-1s34 5 52 0 34-6 52-1 34 5 60-2" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-  </svg>
-);
-
-// Section opener: a handwritten kicker on a red rule, then the big title.
-export function SectionHead({ kicker, title, subtitle, id }) {
+// Section opener, set like a calendar sheet: a big sheet number beside the kicker and title.
+export function SectionHead({ no, kicker, title, subtitle, id }) {
   return (
-    <Reveal as="header" className="x-head">
-      {kicker && (
-        <p className="x-kicker">
-          <span aria-hidden="true" />
-          {kicker}
-        </p>
-      )}
-      <h2 className="x-title" id={id}>
-        {title}
-      </h2>
-      <Scribble />
-      {subtitle && <p className="x-subtitle">{subtitle}</p>}
+    <Reveal as="header" className="c-head">
+      <span className="c-head-no" aria-hidden="true">
+        {no}
+      </span>
+      <div className="c-head-text">
+        {kicker && <p className="c-kicker">{kicker}</p>}
+        <h2 className="c-title" id={id}>
+          {title}
+        </h2>
+        {subtitle && <p className="c-subtitle">{subtitle}</p>}
+      </div>
     </Reveal>
   );
 }
