@@ -28,8 +28,9 @@ export default function Hero({ onOpen }) {
             <Prompt /> <span className="t-typed">whoami</span>
           </p>
           <motion.h1 className="t-hero-title" id="hero-title" {...rise(0.55)}>
-            Võ Bá{" "}
-            <span>
+            Võ Bá
+            <br />
+            <span className="t-selected">
               Quốc Đạt
               <span className="t-cursor" aria-hidden="true" />
             </span>
