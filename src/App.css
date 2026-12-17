@@ -127,8 +127,8 @@ body {
   align-items: stretch;
   height: 32px;
   font-size: 13px;
-  color: var(--bg);
-  background: var(--accent);
+  color: var(--fg);
+  background: var(--accent-bright);
 }
 .t-status-session,
 .t-status-clock {
@@ -139,6 +139,7 @@ body {
   white-space: nowrap;
 }
 .t-status-session {
+  color: var(--bg);
   background: var(--accent-2);
 }
 .t-status-nav {
@@ -170,7 +171,7 @@ body {
   margin-left: auto;
 }
 .t-status :focus-visible {
-  outline-color: var(--bg);
+  outline-color: var(--fg);
   outline-offset: -3px;
 }
 

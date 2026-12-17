@@ -1,4 +1,4 @@
-/* Light terminal palette: an ivory "paper" shell, black ink, brick-red prompt and print-safe syntax colours. */
+/* Light terminal palette: an ivory "paper" shell, black ink, the phosphor green of the dark version for the prompt and print-safe syntax colours. */
 :root {
   --bg: #f6f2e9;
   --bg-2: #eee8dc;
@@ -8,8 +8,9 @@
   --fg: #1f1d1a;
   --fg-2: #4d4840;
   --dim: #736b5f;
-  --accent: #b3402a;
-  --accent-2: #8a2f1d;
+  --accent: #17784a;
+  --accent-2: #0f5c37;
+  --accent-bright: #7ee2a8;
   --string: #865800;
   --key: #9c2f66;
   --link: #2356a3;
