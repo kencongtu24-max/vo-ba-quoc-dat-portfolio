@@ -163,7 +163,7 @@ body {
   color: var(--accent);
   background: var(--bg);
 }
-.t-status-nav span {
+.t-status-nav span[aria-hidden]:not(.t-status-num) {
   display: inline-block;
   width: 1ch;
 }
@@ -586,9 +586,21 @@ body {
   line-height: 1.65;
   color: var(--fg-2);
 }
+.nowrap {
+  white-space: nowrap;
+}
+.t-card-foot .t-link-btn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-card-live {
+  flex: none;
+}
 .t-card-foot {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px 12px;
@@ -677,7 +689,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 .t-links {
   margin: 0;
@@ -1118,6 +1130,9 @@ a.t-links-row .t-links-name {
   .t-sec {
     padding: 72px 0;
   }
+  .t-shell-body {
+    height: 300px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -1125,7 +1140,7 @@ a.t-links-row .t-links-name {
     padding-inline: 16px;
   }
   .t-shell-body {
-    height: 340px;
+    height: 280px;
   }
   .t-out-row {
     flex-wrap: wrap;
@@ -1150,8 +1165,20 @@ a.t-links-row .t-links-name {
   .t-quote {
     padding: 22px 20px;
   }
-  .t-status-clock {
+  .t-status-clock,
+  .t-status-session,
+  .t-status-num {
     display: none;
+  }
+  .t-status {
+    font-size: 12px;
+  }
+  .t-status-nav {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .t-status-nav a {
+    padding: 0 7px;
   }
 
   .n-peek-backdrop {

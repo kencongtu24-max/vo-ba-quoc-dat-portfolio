@@ -51,7 +51,8 @@ export default function Topbar() {
       <nav className="t-status-nav" aria-label="Điều hướng chính">
         {LINKS.map((l, i) => (
           <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "true" : undefined}>
-            {i}:{l.label}
+            <span className="t-status-num" aria-hidden="true">{i}:</span>
+            {l.label}
             <span aria-hidden="true">{active === l.id ? "*" : ""}</span>
           </a>
         ))}

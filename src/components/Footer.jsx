@@ -12,7 +12,9 @@ export default function Footer() {
         <p className="c-dim">Saving session... completed.</p>
         <p className="t-footer-tag">{goal.tagline}</p>
         <p className="t-footer-copy">
-          [Tiến trình đã kết thúc] · © {new Date().getFullYear()} Võ Bá Quốc Đạt · Web Developer · Đà Nẵng
+          <span className="nowrap">[Tiến trình đã kết thúc]</span> ·{" "}
+          <span className="nowrap">© {new Date().getFullYear()} Võ Bá Quốc Đạt</span> · <span className="nowrap">Web Developer</span> ·{" "}
+          <span className="nowrap">Đà Nẵng</span>
         </p>
       </div>
     </footer>

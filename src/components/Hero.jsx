@@ -35,7 +35,9 @@ export default function Hero({ onOpen }) {
             </span>
           </motion.h1>
           <motion.p className="t-hero-role" {...rise(0.65)}>
-            <span className="c-dim">// </span>Sinh viên Công nghệ Thông tin · Full-stack Web Developer · {location}
+            <span className="c-dim">// </span>
+            <span className="nowrap">Sinh viên Công nghệ Thông tin</span> ·{" "}
+            <span className="nowrap">Full-stack Web Developer</span> · <span className="nowrap">{location}</span>
           </motion.p>
           <motion.p className="t-hero-desc" {...rise(0.72)}>
             Mình xây ứng dụng web gọn gàng, nhanh và dễ dùng: từ phân tích yêu cầu, thiết kế, lập trình đến triển khai cho
