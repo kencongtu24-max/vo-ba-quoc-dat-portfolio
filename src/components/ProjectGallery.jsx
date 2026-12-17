@@ -9,16 +9,14 @@ const PROJECTS = [...itPersonalProjects].sort((a, b) => Boolean(b.image) - Boole
 const pad = (n) => String(n).padStart(2, "0");
 
 // One project per pane: its path as the title bar, the screenshot, then the write-up.
-// The featured pane is the large 2×2 one and also lists the first few features.
-function ProjectPane({ p, no, onOpen, featured }) {
+function ProjectPane({ p, no, onOpen }) {
   return (
-    <Reveal as="article" className={`t-card${featured ? " is-featured" : ""}`} delay={(no % 3) * 0.05}>
+    <Reveal as="article" className="t-card" delay={(no % 3) * 0.05}>
       <div className="t-card-bar">
         <span className="t-card-path">
           <span className="c-dim">~/du-an/</span>
           {slug(p.title)}
         </span>
-        {featured && <span className="t-badge is-featured">★ nổi bật</span>}
         {p.link ? <span className="t-badge is-live">● live</span> : <span className="t-badge">○ local</span>}
       </div>
       <div className="t-card-cover">
@@ -38,13 +36,6 @@ function ProjectPane({ p, no, onOpen, featured }) {
         </p>
         <h3 className="t-card-title">{p.title}</h3>
         <p className="t-card-desc">{p.desc}</p>
-        {featured && (
-          <ul className="t-card-features">
-            {p.features.slice(0, 3).map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        )}
         <div className="t-card-foot">
           {p.features && (
             <button type="button" className="t-link-btn" onClick={(e) => onOpen(p, e.currentTarget)} aria-haspopup="dialog">
@@ -76,7 +67,7 @@ export default function ProjectGallery({ onOpen }) {
         />
         <div className="t-cards">
           {PROJECTS.map((p, i) => (
-            <ProjectPane key={p.title} p={p} no={i + 1} onOpen={onOpen} featured={i === 0 && Boolean(p.features)} />
+            <ProjectPane key={p.title} p={p} no={i + 1} onOpen={onOpen} />
           ))}
         </div>
       </div>

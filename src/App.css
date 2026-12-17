@@ -512,54 +512,8 @@ body {
 
 .t-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 22px;
-}
-/* Featured project: a 2×2 pane with a bigger screenshot and its first features. */
-.t-card.is-featured {
-  grid-column: span 2;
-  grid-row: span 2;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(126, 226, 168, 0.35);
-}
-/* In the 2×2 slot the screenshot takes whatever height the write-up leaves. */
-.t-card.is-featured .t-card-cover {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-}
-.t-card.is-featured .t-card-cover img {
-  height: 100%;
-  min-height: 260px;
-  aspect-ratio: auto;
-}
-.t-card.is-featured .t-card-body {
-  flex: none;
-}
-.t-card.is-featured .t-card-title {
-  font-size: 30px;
-}
-.t-card.is-featured .t-card-desc {
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-.t-card-features {
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
-  font-size: 13.5px;
-  color: var(--fg-2);
-}
-.t-card-features li {
-  position: relative;
-  margin: 4px 0;
-  padding-left: 2ch;
-}
-.t-card-features li::before {
-  content: "-";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
 }
 .t-card {
   display: flex;
@@ -586,16 +540,7 @@ body {
   color: var(--dim);
 }
 .t-badge.is-live {
-  padding: 1px 8px;
-  font-weight: 600;
-  color: var(--accent-2);
-  background: var(--accent-bright);
-  border-radius: 999px;
-}
-.t-badge.is-featured {
-  margin-left: auto;
-  color: var(--string);
-  font-weight: 600;
+  color: var(--accent);
 }
 .t-card-cover {
   padding: 12px 12px 0;
@@ -1044,16 +989,6 @@ a.t-links-row .t-links-name {
   .t-photo {
     max-width: 360px;
   }
-  .t-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .t-card.is-featured {
-    grid-row: auto;
-  }
-  .t-card.is-featured .t-card-cover img {
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
   .t-sec {
     padding: 72px 0;
   }
@@ -1075,9 +1010,6 @@ a.t-links-row .t-links-name {
   }
   .t-cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .t-card.is-featured {
-    grid-column: auto;
   }
   .t-links-row {
     grid-template-columns: 10ch 2ch minmax(0, 1fr);

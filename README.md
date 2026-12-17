@@ -14,7 +14,7 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền
 |---|---|---|
 | **Đầu trang** (`#trang-chu`) | `whoami` | Tên cỡ lớn, vai trò, số dự án / công nghệ, nút liên hệ; bên phải là **shell gõ lệnh được thật** |
 | **Giới thiệu** (`#gioi-thieu`) | `cat gioi-thieu.md` | Ảnh, lý lịch dạng YAML, những việc đã làm, khẩu hiệu *Build. Learn. Innovate.* |
-| **Dự án** (`#du-an`) | `ls -la ~/du-an` | Dự án đầu tiên là ô nổi bật cỡ 2×2 kèm 3 chức năng chính; các dự án khác mỗi dự án một khung, nhãn `live` / `local`; bấm `open` để mở trang chi tiết |
+| **Dự án** (`#du-an`) | `ls -la ~/du-an` | Mỗi dự án một khung, nhãn `live` / `local`; bấm `open` để mở trang chi tiết |
 | **Công nghệ** (`#cong-nghe`) | `cat cong-nghe.json` | Công nghệ theo nhóm, in như file JSON có tô màu cú pháp |
 | **Liên hệ** (`#lien-he`) | `./lien-he.sh` | Liên hệ dạng `ls -l` (symlink), form hỏi đáp mở ứng dụng email với lời nhắn điền sẵn |
 
@@ -33,7 +33,7 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền
 
 ## Giao diện
 
-- **Điểm nhấn:** dòng "QUỐC ĐẠT" được bôi nền xanh như đoạn chữ đang được chọn trong terminal (hiện dần khi tải trang), tiêu đề mỗi mục có vệt bút dạ xanh, nhãn `live` là viên thuốc xanh.
+- **Điểm nhấn:** dòng "QUỐC ĐẠT" được bôi nền xanh như đoạn chữ đang được chọn trong terminal (hiện dần khi tải trang), tiêu đề mỗi mục có vệt bút dạ xanh.
 - **Shell ở đầu trang** chạy được các lệnh: `help`, `whoami`, `about`, `ls du-an`, `open <dự án>` (mở trang chi tiết), `stack`, `contact`, `cd <mục>` (cuộn tới mục), `date` (kèm âm lịch), `sudo hire-me`, `clear`. Có lịch sử lệnh (↑ / ↓), Tab để tự điền tên lệnh / dự án, Ctrl+L để xoá màn hình. Ai không muốn gõ thì bấm các gợi ý bên dưới.
 - **Âm lịch** cho lệnh `date` tính ngay trên trình duyệt theo thuật toán của Hồ Ngọc Đức ([`src/lunar.js`](src/lunar.js)).
 - **Chữ:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) cho toàn trang, đủ dấu tiếng Việt. Màu theo kiểu trình soạn code trên nền sáng: lời nhắc và điểm nhấn xanh lá (giữ từ bản nền tối), chuỗi vàng đất, khoá hồng sẫm, đường dẫn xanh dương.
