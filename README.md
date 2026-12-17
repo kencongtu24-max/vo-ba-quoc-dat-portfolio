@@ -34,7 +34,7 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền
 ## Giao diện
 
 - **Điểm nhấn:** dòng "QUỐC ĐẠT" được bôi nền xanh như đoạn chữ đang được chọn trong terminal (hiện dần khi tải trang), tiêu đề mỗi mục có vệt bút dạ xanh.
-- **Màn hình chào** kiểu terminal nền tối chạy `./chao-mung.sh`: các dòng khởi động `[ OK ]` (số dự án, công nghệ lấy từ dữ liệu thật), tiêu đề "Chào mừng đến với / Portfolio của mình" có nền xanh quét qua, thanh đếm ngược ở mép dưới; khi đóng thì cuộn lên như màn cửa để lộ trang sáng. Hiện một lần mỗi phiên trình duyệt, tự tắt sau khoảng 3,6 giây, bấm chuột hoặc phím bất kỳ để bỏ qua.
+- **Màn hình chào** kiểu terminal nền tối chạy `./chao-mung.sh`: các dòng khởi động `[ OK ]` (số dự án, công nghệ lấy từ dữ liệu thật), tiêu đề "Chào mừng đến với / Portfolio của mình" có nền xanh quét qua. Màn hình **đứng chờ đến khi bấm Enter** (trên điện thoại thì chạm vào màn hình) rồi cuộn lên như màn cửa để lộ trang sáng. Hiện một lần mỗi phiên trình duyệt; tải lại trang trước khi vào thì vẫn hiện.
 - **Shell ở đầu trang** chạy được các lệnh: `help`, `whoami`, `about`, `ls du-an`, `open <dự án>` (mở trang chi tiết), `stack`, `contact`, `cd <mục>` (cuộn tới mục), `date` (kèm âm lịch), `sudo hire-me`, `clear`. Có lịch sử lệnh (↑ / ↓), Tab để tự điền tên lệnh / dự án, Ctrl+L để xoá màn hình. Ai không muốn gõ thì bấm các gợi ý bên dưới.
 - **Âm lịch** cho lệnh `date` tính ngay trên trình duyệt theo thuật toán của Hồ Ngọc Đức ([`src/lunar.js`](src/lunar.js)).
 - **Chữ:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) cho toàn trang, đủ dấu tiếng Việt. Màu theo kiểu trình soạn code trên nền sáng: lời nhắc và điểm nhấn xanh lá (giữ từ bản nền tối), chuỗi vàng đất, khoá hồng sẫm, đường dẫn xanh dương.

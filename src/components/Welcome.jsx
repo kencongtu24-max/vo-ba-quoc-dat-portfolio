@@ -4,7 +4,6 @@ import { Prompt } from "./Blocks.jsx";
 import { itPersonalProjects, itSkills, location } from "../data.js";
 
 const KEY = "welcome-seen";
-const DURATION = 3600; // ms before the splash lifts by itself
 const WORDS_TOP = ["Chào", "mừng", "đến", "với"];
 const WORDS_BOTTOM = ["Portfolio", "của", "mình"];
 
@@ -25,6 +24,7 @@ function alreadySeen() {
 }
 
 const EASE = [0.16, 1, 0.3, 1];
+const SCROLL_KEYS = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 
 const word = (i) => ({
   initial: { opacity: 0, y: "0.5em", filter: "blur(8px)" },
@@ -32,30 +32,38 @@ const word = (i) => ({
   transition: { duration: 0.55, delay: 1.05 + i * 0.09, ease: EASE },
 });
 
-// Opening splash, shown once per browser session; click or any key skips it.
-// A dark terminal boots, greets, then rolls up like a shutter to uncover the light page.
+// Opening splash, shown once per browser session. It waits: Enter (or a tap on touch screens,
+// which have no Enter key) lets the visitor in. A dark terminal boots, greets, then rolls up
+// like a shutter to uncover the light page.
 export default function Welcome() {
   const [open, setOpen] = useState(() => !alreadySeen());
 
+  // Remember the visit only once the visitor has actually gone in.
   useEffect(() => {
-    if (!open) return undefined;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const close = () => setOpen(false);
-    // A key that skips the splash should not also scroll the page underneath (Space, arrows…).
-    const onKey = (e) => {
-      e.preventDefault();
-      close();
-    };
-    const timer = setTimeout(close, reduced ? 600 : DURATION);
-    window.addEventListener("keydown", onKey);
+    if (open) return;
     try {
       sessionStorage.setItem(KEY, "1");
     } catch {
       /* storage blocked: the splash simply shows again next visit */
     }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        setOpen(false);
+      } else if (SCROLL_KEYS.has(e.key)) {
+        // the page underneath stays put while the splash is up
+        e.preventDefault();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      clearTimeout(timer);
       window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
     };
   }, [open]);
 
@@ -64,7 +72,10 @@ export default function Welcome() {
       {open && (
         <motion.div
           className="t-welcome"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            // touch screens have no Enter key, so a tap lets them in
+            if (window.matchMedia("(hover: none)").matches) setOpen(false);
+          }}
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
@@ -103,9 +114,10 @@ export default function Welcome() {
                 {WORDS_BOTTOM.map((w, i) => (
                   <motion.span key={w} {...word(WORDS_TOP.length + i)}>
                     {w}
+                    {/* the cursor rides on the last word so it never wraps onto a line of its own */}
+                    {i === WORDS_BOTTOM.length - 1 && <span className="t-cursor" />}
                   </motion.span>
                 ))}
-                <span className="t-cursor" />
               </span>
             </p>
 
@@ -115,11 +127,12 @@ export default function Welcome() {
               animate={{ opacity: 1 }}
               transition={{ delay: 1.9, duration: 0.5 }}
             >
-              Bấm <span>Enter</span> hoặc phím bất kỳ để vào
+              <span className="t-welcome-hint-key">
+                Bấm <kbd>Enter</kbd> để vào
+              </span>
+              <span className="t-welcome-hint-touch">Chạm vào màn hình để vào</span>
             </motion.p>
           </div>
-
-          <span className="t-welcome-progress" style={{ animationDuration: `${DURATION}ms` }} />
         </motion.div>
       )}
     </AnimatePresence>
