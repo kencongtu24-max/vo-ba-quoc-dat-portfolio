@@ -163,10 +163,6 @@ body {
   color: var(--accent);
   background: var(--bg);
 }
-.t-status-nav span[aria-hidden]:not(.t-status-num) {
-  display: inline-block;
-  width: 1ch;
-}
 .t-status-clock {
   margin-left: auto;
 }

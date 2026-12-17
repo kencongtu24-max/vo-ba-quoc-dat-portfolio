@@ -53,7 +53,6 @@ export default function Topbar() {
           <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "true" : undefined}>
             <span className="t-status-num" aria-hidden="true">{i}:</span>
             {l.label}
-            <span aria-hidden="true">{active === l.id ? "*" : ""}</span>
           </a>
         ))}
       </nav>
