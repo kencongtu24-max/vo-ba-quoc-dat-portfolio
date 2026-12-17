@@ -1,21 +1,31 @@
-import { ICONS } from "./icons.jsx";
 import { useEffect, useState } from "react";
 
 export const LINKS = [
-  { id: "trang-chu", label: "Trang chủ" },
-  { id: "gioi-thieu", label: "Giới thiệu" },
-  { id: "du-an", label: "Dự án" },
-  { id: "lien-he", label: "Liên hệ" },
+  { id: "trang-chu", label: "home" },
+  { id: "gioi-thieu", label: "gioi-thieu" },
+  { id: "du-an", label: "du-an" },
+  { id: "cong-nghe", label: "cong-nghe" },
+  { id: "lien-he", label: "lien-he" },
 ];
 
+const pad = (n) => String(n).padStart(2, "0");
+
+function useClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(t);
+  }, []);
+  return now;
+}
+
+// A tmux-style status line pinned to the bottom: one "window" per section, a clock on the right.
 export default function Topbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState(LINKS[0].id);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const now = useClock();
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
       // The current section is the last one whose top has passed a line 40% down the screen.
       const line = window.innerHeight * 0.4;
       let current = LINKS[0].id;
@@ -34,39 +44,21 @@ export default function Topbar() {
   }, []);
 
   return (
-    <header className={`x-topbar${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
-      <div className="x-topbar-inner">
-        <a className="x-logo" href="#trang-chu" aria-label="Về đầu trang">
-          Quốc Đạt
-          <small aria-hidden="true">Portfolio</small>
-        </a>
-        <button
-          type="button"
-          className="x-menu-btn"
-          aria-expanded={menuOpen}
-          aria-controls="main-nav"
-          aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
-          onClick={() => setMenuOpen((o) => !o)}
-        >
-          <span />
-          <span />
-        </button>
-        <nav className="x-nav" id="main-nav" aria-label="Điều hướng chính">
-          {LINKS.map((l) => (
-            <a
-              key={l.id}
-              href={`#${l.id}`}
-              aria-current={active === l.id ? "true" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <a className="x-btn x-btn-outline x-topbar-cta" href="#lien-he">
-          Liên hệ ngay <span aria-hidden="true">{ICONS.arrow}</span>
-        </a>
-      </div>
+    <header className="t-status">
+      <span className="t-status-session" aria-hidden="true">
+        [dat]
+      </span>
+      <nav className="t-status-nav" aria-label="Điều hướng chính">
+        {LINKS.map((l, i) => (
+          <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "true" : undefined}>
+            <span className="t-status-num" aria-hidden="true">{i}:</span>
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <span className="t-status-clock" aria-hidden="true">
+        {pad(now.getHours())}:{pad(now.getMinutes())} {pad(now.getDate())}/{pad(now.getMonth() + 1)}
+      </span>
     </header>
   );
 }

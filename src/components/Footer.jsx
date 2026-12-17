@@ -1,25 +1,22 @@
-import { LINKS } from "./Topbar.jsx";
+import { Prompt } from "./Blocks.jsx";
+import { goal } from "../data.js";
 
 export default function Footer() {
   return (
-    <footer className="x-footer">
-      <div className="x-wrap x-footer-inner">
-        <p className="x-footer-brand">
-          Quốc Đạt
-          <small>Portfolio</small>
+    <footer className="t-footer">
+      <div className="t-wrap">
+        <p className="t-cmd">
+          <Prompt /> exit
         </p>
-        <nav className="x-footer-nav" aria-label="Liên kết cuối trang">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
+        <p className="c-dim">logout</p>
+        <p className="c-dim">Saving session... completed.</p>
+        <p className="t-footer-tag">{goal.tagline}</p>
+        <p className="t-footer-copy">
+          <span className="nowrap">[Tiến trình đã kết thúc]</span> ·{" "}
+          <span className="nowrap">© {new Date().getFullYear()} Võ Bá Quốc Đạt</span> · <span className="nowrap">Web Developer</span> ·{" "}
+          <span className="nowrap">Đà Nẵng</span>
+        </p>
       </div>
-      <p className="x-footer-big" aria-hidden="true">
-        Võ Bá Quốc Đạt
-      </p>
-      <p className="x-footer-copy">© {new Date().getFullYear()} Võ Bá Quốc Đạt · Web Developer</p>
     </footer>
   );
 }

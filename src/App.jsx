@@ -4,10 +4,10 @@ import Topbar from "./components/Topbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import ProjectGallery from "./components/ProjectGallery.jsx";
+import Stack from "./components/Stack.jsx";
 import ProjectPeek from "./components/ProjectPeek.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import BackToTop from "./components/BackToTop.jsx";
 import "./App.css";
 
 export default function App() {
@@ -35,14 +35,14 @@ export default function App() {
       <Welcome />
       <Topbar />
       <main>
-        <Hero />
+        <Hero onOpen={openProject} />
         <About />
         <ProjectGallery onOpen={openProject} />
+        <Stack />
         <Contact />
       </main>
       <Footer />
       <ProjectPeek project={project} onClose={closeProject} />
-      <BackToTop />
     </>
   );
 }

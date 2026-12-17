@@ -8,16 +8,15 @@ Portfolio của mình — **sinh viên Công nghệ thông tin** tại Đại h�
 
 ## Nội dung trang
 
-Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền tối, tên chữ đậm cỡ lớn, khung ảnh màu và các hình trang trí hình học.
+Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền sáng: trắng xám (#F8FAFC), chữ monospace, cả trang là một phiên làm việc trong shell. Mỗi mục là một câu lệnh và kết quả của nó; thanh trạng thái kiểu tmux ở cuối màn hình dùng để chuyển mục.
 
-| Phần | Nội dung |
-|---|---|
-| **Đầu trang** | Vai trò, tên cỡ lớn, đoạn giới thiệu, nút liên hệ (Email, Điện thoại, nơi ở) và biểu tượng GitHub / Facebook; ảnh chân dung bên phải |
-| **Thông tin** | Ngày sinh, quê quán, học vấn |
-| **Kỹ năng** (`#ky-nang`) | Công nghệ theo nhóm, kèm logo |
-| **Kinh nghiệm** | Những việc đã làm |
-| **Dự án** (`#du-an`) | Gallery dự án cá nhân / nhóm, bấm vào thẻ để mở trang chi tiết |
-| **Mục tiêu** | Khối màu xanh với khẩu hiệu *Build. Learn. Innovate.* |
+| Phần | Lệnh | Nội dung |
+|---|---|---|
+| **Đầu trang** (`#trang-chu`) | `whoami` | Tên cỡ lớn, vai trò, số dự án / công nghệ, nút liên hệ; bên phải là **shell gõ lệnh được thật** |
+| **Giới thiệu** (`#gioi-thieu`) | `cat gioi-thieu.md` | Ảnh, lý lịch dạng YAML, những việc đã làm, khẩu hiệu *Build. Learn. Innovate.* |
+| **Dự án** (`#du-an`) | `ls -la ~/du-an` | Mỗi dự án một khung, nhãn `live` / `local`; bấm `open` để mở trang chi tiết |
+| **Công nghệ** (`#cong-nghe`) | `cat cong-nghe.json` | Công nghệ theo nhóm, in như file JSON có tô màu cú pháp |
+| **Liên hệ** (`#lien-he`) | `./lien-he.sh` | Liên hệ dạng `ls -l` (symlink), form hỏi đáp mở ứng dụng email với lời nhắn điền sẵn |
 
 ### Dự án nổi bật
 
@@ -30,22 +29,24 @@ Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền t�
 | **CenterX** | Quản lý trung tâm giáo dục ngoài giờ, có cổng phụ huynh | React, Express, PostgreSQL, Vercel |
 | **HeritageGo Hội An** | Hướng dẫn viên trực tuyến, thuyết minh 5 ngôn ngữ · [xem website](https://huongdanvien.tuoitredaihocdonga.org.vn) | React 18, Web Audio API, Media Session API |
 
-![Phần Information Technology](docs/screenshots/projects.jpg)
+![Phần Dự án](docs/screenshots/projects.jpg)
 
 ## Giao diện
 
-- **Phong cách poster:** font [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) (đủ dấu tiếng Việt), tiêu đề chữ in hoa đậm, nút liên hệ dạng viên thuốc có dải màu chuyển, các hình trang trí (ngôi sao, viên thuốc xanh, vòng tròn, chấm bi, nửa vòng chuyển màu).
-- **Gallery dự án:** mỗi thẻ có ảnh chụp giao diện thật (hoặc biểu tượng nếu chưa có ảnh), loại dự án và nhãn "Đang chạy trực tuyến" cho dự án có website.
-- **Trang chi tiết dự án** mở chồng lên trang chính: ảnh bìa, thuộc tính (loại, trạng thái, website, mã nguồn, công nghệ) và danh sách chức năng. Đóng bằng nút ✕, phím Esc hoặc bấm ra ngoài; trên điện thoại trượt lên từ dưới.
-- **Logo công nghệ** cho nhãn kỹ năng và công nghệ (từ [Simple Icons](https://simpleicons.org/)); logo màu quá tối tự đổi theo màu chữ để đọc được ở cả hai chế độ.
-- **Tối (nền than chì) / sáng (nền giấy kem)** theo hệ thống hoặc chọn tay, lưu vào `localStorage`, không chớp sai màu khi tải trang.
-- Hiển thị tốt trên điện thoại (hai cột xếp thành một); tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`).
+- **Điểm nhấn:** dòng "QUỐC ĐẠT" được bôi nền xanh như đoạn chữ đang được chọn trong terminal (hiện dần khi tải trang), tiêu đề mỗi mục có vệt bút dạ xanh.
+- **Màn hình chào** kiểu terminal nền tối chạy `./chao-mung.sh`: các dòng khởi động `[ OK ]` (số dự án, công nghệ lấy từ dữ liệu thật), tiêu đề "Chào mừng đến với / Portfolio của mình" có nền xanh quét qua, hàng icon phím bấm, khung ngắm 4 góc kèm đồng hồ chạy từng giây và các mẩu code trôi mờ hai bên. Màn hình **đứng chờ đến khi bấm Enter** (trên điện thoại thì chạm vào màn hình) rồi cuộn lên như màn cửa để lộ trang sáng. Hiện một lần mỗi phiên trình duyệt; tải lại trang trước khi vào thì vẫn hiện.
+- **Shell ở đầu trang** chạy được các lệnh: `help`, `whoami`, `about`, `ls du-an`, `open <dự án>` (mở trang chi tiết), `stack`, `contact`, `cd <mục>` (cuộn tới mục), `date` (kèm âm lịch), `sudo hire-me`, `clear`. Có lịch sử lệnh (↑ / ↓), Tab để tự điền tên lệnh / dự án, Ctrl+L để xoá màn hình. Ai không muốn gõ thì bấm các gợi ý bên dưới.
+- **Âm lịch** cho lệnh `date` tính ngay trên trình duyệt theo thuật toán của Hồ Ngọc Đức ([`src/lunar.js`](src/lunar.js)).
+- **Chữ:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) cho toàn trang, đủ dấu tiếng Việt. Màu theo kiểu trình soạn code trên nền sáng: lời nhắc và điểm nhấn xanh lá (giữ từ bản nền tối), chuỗi vàng đất, khoá hồng sẫm, đường dẫn xanh dương.
+- **Trang chi tiết dự án** mở như `less README.md`: ảnh bìa, thuộc tính (loại, trạng thái, website, mã nguồn, công nghệ) và danh sách chức năng. Đóng bằng phím `q`, Esc, nút đóng hoặc bấm ra ngoài; trên điện thoại trượt lên từ dưới.
+- **Logo công nghệ** lấy từ [Simple Icons](https://simpleicons.org/); logo màu quá tối tự đổi theo màu chữ.
+- Hiển thị tốt trên điện thoại; tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`), con trỏ thôi nhấp nháy.
 - SEO cơ bản: meta description, Open Graph, Twitter Card, favicon.
 
 ## Công nghệ sử dụng
 
 - [React 18](https://react.dev/) + [Vite 5](https://vitejs.dev/)
-- [motion](https://motion.dev/) — hiệu ứng mở / đóng trang chi tiết dự án
+- [motion](https://motion.dev/) — hiệu ứng xuất hiện, mở / đóng trang chi tiết dự án
 - [simple-icons](https://github.com/simple-icons/simple-icons) — logo công nghệ
 - [Vercel](https://vercel.com/) — triển khai
 
@@ -56,7 +57,8 @@ Toàn bộ nằm trên **một trang**, phong cách poster đồ hoạ: nền t�
 │   └── projects/         # Ảnh chụp giao diện các dự án
 ├── docs/screenshots/     # Ảnh dùng trong README
 ├── src/
-│   ├── components/       # Topbar, Hero, About, gallery dự án, trang chi tiết, Contact, khối dùng chung (Blocks)...
+│   ├── components/       # Welcome (màn hình chào), Topbar (thanh tmux), Hero, Shell, About, ProjectGallery, Stack, ProjectPeek, Contact, Blocks...
+│   ├── lunar.js          # Đổi ngày dương sang âm lịch (lệnh date)
 │   ├── data.js           # Toàn bộ nội dung: kỹ năng, dự án, liên hệ...
 │   ├── techIcons.js      # Ghép tên công nghệ với logo
 │   ├── App.jsx / App.css # Layout chính và style
@@ -89,7 +91,7 @@ Mỗi dự án trong `itPersonalProjects` có các trường:
 | `features` | Danh sách chức năng, hiện trong trang chi tiết |
 | `tools` | Công nghệ, hiện trong trang chi tiết |
 
-Dự án có `features` mở được trang chi tiết và đứng đầu gallery; dự án chỉ có `tag`, `title`, `desc` hiện thẻ kèm nhãn "Đang cập nhật". Biểu tượng của dự án lấy theo `tag` (`TAG_ICONS` trong [`src/components/ProjectGallery.jsx`](src/components/ProjectGallery.jsx)).
+Dự án có `features` mở được trang chi tiết. Dự án có `image` đứng đầu; dự án chưa có ảnh hiện dòng `$ npm run build` thay cho ảnh.
 
 Các mục khác cũng nằm trong `data.js`: `role` và `headline` (dòng vai trò và đoạn giới thiệu ở đầu trang), `aboutInfo`, `location`, `education`, `contacts`, `experience`, `goal`.
 
