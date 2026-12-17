@@ -8,7 +8,7 @@ Portfolio của mình — **sinh viên Công nghệ thông tin** tại Đại h�
 
 ## Nội dung trang
 
-Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền sáng: giấy trắng ngà, chữ monospace, cả trang là một phiên làm việc trong shell. Mỗi mục là một câu lệnh và kết quả của nó; thanh trạng thái kiểu tmux ở cuối màn hình dùng để chuyển mục.
+Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền sáng: trắng xám (#F8FAFC), chữ monospace, cả trang là một phiên làm việc trong shell. Mỗi mục là một câu lệnh và kết quả của nó; thanh trạng thái kiểu tmux ở cuối màn hình dùng để chuyển mục.
 
 | Phần | Lệnh | Nội dung |
 |---|---|---|
