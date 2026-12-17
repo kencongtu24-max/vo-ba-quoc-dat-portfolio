@@ -101,6 +101,17 @@ body {
   color: var(--accent);
   border-color: var(--accent);
 }
+/* Icons sit in aria-hidden spans: make both boxes tight so the icon centres on the text, not on its baseline. */
+.t-btn > span[aria-hidden],
+.t-card-live > span[aria-hidden],
+.t-socials a > span[aria-hidden] {
+  display: inline-flex;
+}
+.t-btn svg,
+.t-card-live svg,
+.t-socials svg {
+  display: block;
+}
 .t-btn svg {
   width: 16px;
   height: 16px;
