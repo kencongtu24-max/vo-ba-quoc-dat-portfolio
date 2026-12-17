@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Welcome from "./components/Welcome.jsx";
 import Topbar from "./components/Topbar.jsx";
 import Hero from "./components/Hero.jsx";
 import Ticker from "./components/Ticker.jsx";
@@ -32,6 +33,7 @@ export default function App() {
 
   return (
     <>
+      <Welcome />
       <Topbar />
       <main>
         <Hero onOpen={openProject} />
