@@ -27,6 +27,32 @@ function alreadySeen() {
 const EASE = [0.16, 1, 0.3, 1];
 // Key-cap icons over the title: web, stack, AI (lit, in the middle), world, code host.
 const KEYCAPS = [ICONS.code, ICONS.layers, ICONS.sparkle, ICONS.globe, ICONS.github];
+// Faint code tokens drifting in the side margins: [text, left %, top %].
+const TOKENS = [
+  ["npm run dev", 7, 18],
+  ["=>", 16, 44],
+  ["git push", 6, 70],
+  ["{ }", 18, 84],
+  ["<App />", 82, 16],
+  ["useState()", 86, 38],
+  ["200 OK", 80, 64],
+  ["</>", 90, 82],
+];
+const pad = (n) => String(n).padStart(2, "0");
+
+// Ticking HH:MM:SS for the corner read-out.
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <>
+      {pad(now.getHours())}:{pad(now.getMinutes())}:{pad(now.getSeconds())}
+    </>
+  );
+}
 const SCROLL_KEYS = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 
 const word = (i) => ({
@@ -84,6 +110,30 @@ export default function Welcome() {
           transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden="true"
         >
+          {/* Corner brackets and read-outs, like a screen recorder's HUD. */}
+          <div className="t-welcome-frame" />
+          <span className="t-welcome-hud is-tl">
+            <span className="t-welcome-rec" /> dat@danang ~/portfolio
+          </span>
+          <span className="t-welcome-hud is-tr">
+            <Clock />
+          </span>
+          <span className="t-welcome-hud is-bl">zsh · UTF-8</span>
+          <span className="t-welcome-hud is-br">Web &amp; AI · 2026</span>
+
+          {TOKENS.map(([t, x, y], i) => (
+            <motion.span
+              key={t}
+              className="t-welcome-token"
+              style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-i * 1.3}s` }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 + i * 0.1, duration: 0.8 }}
+            >
+              {t}
+            </motion.span>
+          ))}
+
           <div className="t-welcome-inner">
             <p className="t-welcome-cmd">
               <Prompt /> <span className="t-typed">./chao-mung.sh</span>
