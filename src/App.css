@@ -469,8 +469,8 @@ body {
   margin: 72px 0 0;
   padding: 28px 32px;
   background: var(--panel);
-  border-left: 3px solid var(--green);
-  border-radius: 0 6px 6px 0;
+  border: 1px dashed var(--line-2);
+  border-radius: 6px;
 }
 .t-quote-tag {
   font-size: clamp(26px, 3.4vw, 40px);
