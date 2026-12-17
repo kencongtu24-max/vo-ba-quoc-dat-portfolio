@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import TechLogo from "./TechLogo.jsx";
 import { ICONS } from "./icons.jsx";
+import { slug } from "./Shell.jsx";
 
 function Property({ label, children }) {
   return (
@@ -39,7 +40,12 @@ export default function ProjectPeek({ project, onClose }) {
 
   useEffect(() => {
     if (!project) return undefined;
-    const onKey = (e) => e.key === "Escape" && onClose();
+    // Esc, or q as in `less`, closes the page.
+    const onKey = (e) => {
+      if (e.key !== "Escape" && (e.key !== "q" || e.target.closest?.("input, textarea"))) return;
+      e.preventDefault(); // keep the "q" out of the shell input that gets focus back
+      onClose();
+    };
     document.addEventListener("keydown", onKey);
     document.body.classList.add("is-locked");
     closeRef.current?.focus();
@@ -72,11 +78,10 @@ export default function ProjectPeek({ project, onClose }) {
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="n-peek-bar">
-              <span className="n-peek-crumb">Dự án / {project.title}</span>
+              <span className="n-peek-crumb">less ~/du-an/{slug(project.title)}/README.md</span>
               <button ref={closeRef} type="button" className="n-icon-btn" onClick={onClose} aria-label="Đóng">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
+                <span className="n-icon-key" aria-hidden="true">q</span>
+                <span aria-hidden="true">đóng</span>
               </button>
             </div>
             <div className="n-peek-scroll">

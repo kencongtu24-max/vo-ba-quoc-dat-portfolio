@@ -4,54 +4,59 @@ import { itSkills } from "../data.js";
 
 function TechMark({ name }) {
   const icon = getTechIcon(name);
-  if (!icon) {
-    const initials = name
-      .split(/[\s-]+/)
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2);
-    return (
-      <span className="c-tech-mono" aria-hidden="true">
-        {initials}
-      </span>
-    );
-  }
+  if (!icon) return null;
   return (
-    <svg className="c-tech-logo" viewBox="0 0 24 24" aria-hidden="true" style={{ color: icon.color }}>
+    <svg className="t-tech-logo" viewBox="0 0 24 24" aria-hidden="true" style={{ color: icon.color }}>
       <path d={icon.path} />
     </svg>
   );
 }
 
-// The skills set out like a timetable: one ruled row per group.
+// The skills printed as a syntax-highlighted JSON file, one key per group.
 export default function Stack() {
   return (
-    <section className="c-sec" id="cong-nghe" aria-labelledby="stack-title">
-      <div className="c-wrap">
+    <section className="t-sec" id="cong-nghe" aria-labelledby="stack-title">
+      <div className="t-wrap">
         <SectionHead
-          no="03"
-          kicker="Bảng công cụ"
+          cmd="cat cong-nghe.json"
           title="Công nghệ"
           subtitle="Đều là những thứ mình đã dùng trong dự án thật, xếp theo nhóm."
           id="stack-title"
         />
-        <Reveal className="c-table">
-          {itSkills.map((row) => (
-            <section className="c-row" key={row.cat} aria-label={row.cat}>
-              <h3 className="c-row-head">
-                {row.cat}
-                <span>{row.items.length}</span>
-              </h3>
-              <ul className="c-row-items">
-                {row.items.map((s) => (
-                  <li key={s}>
-                    <TechMark name={s} />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+        <Reveal className="t-file">
+          <div className="t-file-bar">
+            <span>cong-nghe.json</span>
+            <span className="c-dim">{itSkills.length} nhóm</span>
+          </div>
+          <div className="t-json">
+            <span className="t-json-brace" aria-hidden="true">
+              {"{"}
+            </span>
+            {itSkills.map((row, i) => (
+              <section className="t-json-row" key={row.cat} aria-label={row.cat}>
+                <h3 className="t-json-key">
+                  <span aria-hidden="true">"</span>
+                  {row.cat.toLowerCase()}
+                  <span aria-hidden="true">": [</span>
+                </h3>
+                <ul className="t-json-items">
+                  {row.items.map((s, j) => (
+                    <li key={s}>
+                      <TechMark name={s} />
+                      <span className="c-amber">"{s}"</span>
+                      {j < row.items.length - 1 && <span className="c-dim">,</span>}
+                    </li>
+                  ))}
+                </ul>
+                <span className="t-json-close" aria-hidden="true">
+                  ]{i < itSkills.length - 1 ? "," : ""}
+                </span>
+              </section>
+            ))}
+            <span className="t-json-brace" aria-hidden="true">
+              {"}"}
+            </span>
+          </div>
         </Reveal>
       </div>
     </section>

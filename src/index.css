@@ -1,23 +1,22 @@
-/* Lịch bóc palette: newsprint paper, black ink and the red of a Vietnamese tear-off calendar. */
+/* Terminal palette: a dark shell, phosphor-green prompt and the syntax colours of a code editor. */
 :root {
-  --paper: #f1ebe0;
-  --paper-2: #e9e1d2;
-  --sheet: #fffcf5;
-  --ink: #1c1a17;
-  --ink-2: #47433d;
-  --ink-3: #6e6960;
-  --line: rgba(28, 26, 23, 0.16);
-  --line-strong: rgba(28, 26, 23, 0.32);
-  --red: #c42a1e;
-  --red-deep: #9c1f15;
-  --red-soft: #f6dcd6;
-  --gold: #e7c779;
-  --shadow-sheet: 0 1px 0 rgba(28, 26, 23, 0.08), 0 22px 40px -26px rgba(28, 26, 23, 0.55);
-  --font: "Be Vietnam Pro", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --display: "Big Shoulders Display", "Be Vietnam Pro", "Arial Narrow", sans-serif;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --bg: #0c0f0e;
+  --bg-2: #111614;
+  --panel: #151b19;
+  --line: #25302b;
+  --line-2: #36453e;
+  --fg: #d9e2dd;
+  --fg-2: #a9b5af;
+  --dim: #7d8b84;
+  --green: #7ee2a8;
+  --green-deep: #3fae72;
+  --amber: #f0c674;
+  --blue: #82b8ff;
+  --pink: #f29bb6;
+  --red: #ff7b72;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -28,17 +27,17 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 24px;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink);
-  background-color: var(--paper);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--fg);
+  background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -85,12 +84,12 @@ svg {
 }
 
 ::selection {
-  background: var(--red);
-  color: #fff;
+  background: var(--green);
+  color: var(--bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
 }
 

@@ -4,21 +4,25 @@ import { aboutInfo, contacts, education, experience, goal, location } from "../d
 
 const GITHUB = contacts.find((c) => c.icon === "github");
 
-// The record card: birthday, hometown, where I live now and school.
+// Front matter of about.md: birthday, hometown, where I live now and school.
 const RECORD = [
-  ...aboutInfo.map(({ label, value }) => ({ label, value })),
-  { label: "Nơi ở", value: location },
-  ...education.map((e) => ({ label: "Học vấn", value: e.title, detail: e.detail })),
+  ["ngay_sinh", aboutInfo.find((a) => a.label === "Ngày sinh")?.value],
+  ["que_quan", aboutInfo.find((a) => a.label === "Quê quán")?.value],
+  ["noi_o", location],
+  ...education.flatMap((e) => [
+    ["truong", e.title],
+    ["nganh", e.detail],
+  ]),
 ];
 
 export default function About() {
   return (
-    <section className="c-sec" id="gioi-thieu" aria-labelledby="about-title">
-      <div className="c-wrap">
-        <SectionHead no="01" kicker="Lý lịch" title="Giới thiệu" id="about-title" />
+    <section className="t-sec" id="gioi-thieu" aria-labelledby="about-title">
+      <div className="t-wrap">
+        <SectionHead cmd="cat gioi-thieu.md" title="Giới thiệu" id="about-title" />
 
-        <div className="c-about">
-          <Reveal className="c-photo" y={40}>
+        <div className="t-about">
+          <Reveal className="t-photo">
             <figure>
               <img
                 src={`${import.meta.env.BASE_URL}avatar.jpg`}
@@ -28,49 +32,46 @@ export default function About() {
                 loading="lazy"
               />
               <figcaption>
-                <span>Ảnh</span> Quốc Đạt, {location}
+                <span className="c-blue">avatar.jpg</span> <span className="c-dim">560×700 · {location}</span>
               </figcaption>
             </figure>
           </Reveal>
 
-          <Reveal className="c-about-text" delay={0.1}>
-            <p className="c-hello">
-              Xin chào, mình là <strong>Võ Bá Quốc Đạt</strong>.
+          <Reveal className="t-about-text" delay={0.08}>
+            <p className="t-hello">
+              Xin chào, mình là <span className="c-amber">Võ Bá Quốc Đạt</span>.
             </p>
-            <p className="c-lead">
+            <p className="t-lead">
               Sinh viên ngành Công nghệ Thông tin tại Trường Đại học Đông Á, định hướng Web &amp; Software Development. Mình
               thích tự làm trọn một sản phẩm: phân tích yêu cầu, thiết kế giao diện, viết frontend lẫn backend, rồi đưa lên
               mạng cho người thật dùng.
             </p>
 
-            <dl className="c-record">
-              {RECORD.map((r) => (
-                <div key={r.label + r.value}>
-                  <dt>{r.label}</dt>
-                  <dd>
-                    {r.value}
-                    {r.detail && <small>{r.detail}</small>}
-                  </dd>
+            <dl className="t-yaml">
+              {RECORD.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}:</dt>
+                  <dd>"{v}"</dd>
                 </div>
               ))}
             </dl>
 
-            <h3 className="c-minihead">Đã làm</h3>
-            <ul className="c-ledger">
+            <h3 className="t-minihead">Đã làm</h3>
+            <ul className="t-list">
               {experience.map((e) => (
                 <li key={e}>{e}</li>
               ))}
             </ul>
 
-            <a className="c-btn c-btn-line" href={GITHUB.href} target="_blank" rel="noopener noreferrer">
-              <span aria-hidden="true">{ICONS.github}</span> Xem GitHub
+            <a className="t-btn" href={GITHUB.href} target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">{ICONS.github}</span> git remote -v
             </a>
           </Reveal>
         </div>
 
-        <Reveal className="c-motto">
-          <p className="c-motto-tag">{goal.tagline}</p>
-          <p className="c-motto-text">{goal.text}</p>
+        <Reveal as="blockquote" className="t-quote">
+          <p className="t-quote-tag">{goal.tagline}</p>
+          <p className="t-quote-text">{goal.text}</p>
         </Reveal>
       </div>
     </section>
