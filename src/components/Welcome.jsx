@@ -1,11 +1,20 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ICONS } from "./icons.jsx";
 import { Prompt } from "./Blocks.jsx";
+import { itPersonalProjects, itSkills, location } from "../data.js";
 
 const KEY = "welcome-seen";
+const DURATION = 3600; // ms before the splash lifts by itself
 const WORDS_TOP = ["Chào", "mừng", "đến", "với"];
 const WORDS_BOTTOM = ["Portfolio", "của", "mình"];
+
+// Boot log lines, with counts taken from the real data.
+const BOOT = [
+  ["Nạp hồ sơ", "Võ Bá Quốc Đạt"],
+  ["Nạp dự án", `${itPersonalProjects.length} dự án · ${itPersonalProjects.filter((p) => p.link).length} đang chạy`],
+  ["Nạp công nghệ", `${itSkills.reduce((n, row) => n + row.items.length, 0)} công cụ`],
+  ["Kết nối", location],
+];
 
 function alreadySeen() {
   try {
@@ -15,13 +24,16 @@ function alreadySeen() {
   }
 }
 
+const EASE = [0.16, 1, 0.3, 1];
+
 const word = (i) => ({
-  initial: { opacity: 0, y: 18, filter: "blur(8px)" },
+  initial: { opacity: 0, y: "0.5em", filter: "blur(8px)" },
   animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  transition: { duration: 0.5, delay: 0.35 + i * 0.12, ease: [0.16, 1, 0.3, 1] },
+  transition: { duration: 0.55, delay: 1.05 + i * 0.09, ease: EASE },
 });
 
-// Opening splash, shown once per browser session; click or any key skips it. Styled as a script run in the shell.
+// Opening splash, shown once per browser session; click or any key skips it.
+// A dark terminal boots, greets, then rolls up like a shutter to uncover the light page.
 export default function Welcome() {
   const [open, setOpen] = useState(() => !alreadySeen());
 
@@ -29,8 +41,13 @@ export default function Welcome() {
     if (!open) return undefined;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const close = () => setOpen(false);
-    const timer = setTimeout(close, reduced ? 600 : 3200);
-    window.addEventListener("keydown", close);
+    // A key that skips the splash should not also scroll the page underneath (Space, arrows…).
+    const onKey = (e) => {
+      e.preventDefault();
+      close();
+    };
+    const timer = setTimeout(close, reduced ? 600 : DURATION);
+    window.addEventListener("keydown", onKey);
     try {
       sessionStorage.setItem(KEY, "1");
     } catch {
@@ -38,7 +55,7 @@ export default function Welcome() {
     }
     return () => {
       clearTimeout(timer);
-      window.removeEventListener("keydown", close);
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -48,27 +65,32 @@ export default function Welcome() {
         <motion.div
           className="t-welcome"
           onClick={() => setOpen(false)}
-          exit={{ opacity: 0, scale: 1.04, filter: "blur(10px)" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ clipPath: "inset(0 0 0% 0)" }}
+          exit={{ clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden="true"
         >
           <div className="t-welcome-inner">
             <p className="t-welcome-cmd">
               <Prompt /> <span className="t-typed">./chao-mung.sh</span>
             </p>
-            <div className="t-welcome-icons">
-              {[ICONS.code, ICONS.user, ICONS.github].map((icon, i) => (
-                <motion.span
-                  key={i}
-                  className="t-welcome-icon"
-                  initial={{ opacity: 0, y: -14, scale: 0.6 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.5, delay: i * 0.12, ease: [0.34, 1.56, 0.64, 1] }}
+
+            <ul className="t-welcome-boot">
+              {BOOT.map(([label, value], i) => (
+                <motion.li
+                  key={label}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.25, delay: 0.45 + i * 0.13 }}
                 >
-                  {icon}
-                </motion.span>
+                  <span className="t-welcome-ok">[ OK ]</span>
+                  <span>{label}</span>
+                  <span className="t-welcome-dots" />
+                  <span className="t-welcome-val">{value}</span>
+                </motion.li>
               ))}
-            </div>
+            </ul>
+
             <p className="t-welcome-title">
               <span className="t-welcome-line">
                 {WORDS_TOP.map((w, i) => (
@@ -83,18 +105,21 @@ export default function Welcome() {
                     {w}
                   </motion.span>
                 ))}
+                <span className="t-cursor" />
               </span>
             </p>
+
             <motion.p
-              className="t-welcome-url"
+              className="t-welcome-hint"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.4, duration: 0.6 }}
+              transition={{ delay: 1.9, duration: 0.5 }}
             >
-              <span aria-hidden="true">{ICONS.globe}</span>
-              Võ Bá Quốc Đạt · Web Developer
+              Bấm phím bất kỳ để vào <span aria-hidden="true">↵</span>
             </motion.p>
           </div>
+
+          <span className="t-welcome-progress" style={{ animationDuration: `${DURATION}ms` }} />
         </motion.div>
       )}
     </AnimatePresence>
