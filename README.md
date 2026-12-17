@@ -34,6 +34,7 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền
 ## Giao diện
 
 - **Điểm nhấn:** dòng "QUỐC ĐẠT" được bôi nền xanh như đoạn chữ đang được chọn trong terminal (hiện dần khi tải trang), tiêu đề mỗi mục có vệt bút dạ xanh.
+- **Dải chữ chạy** ngay dưới đầu trang: ba dải nghiêng chạy ngược chiều nhau (sẵn sàng thực tập, công nghệ chính, nhóm kỹ năng), dừng khi rê chuột, đứng yên khi bật giảm chuyển động.
 - **Shell ở đầu trang** chạy được các lệnh: `help`, `whoami`, `about`, `ls du-an`, `open <dự án>` (mở trang chi tiết), `stack`, `contact`, `cd <mục>` (cuộn tới mục), `date` (kèm âm lịch), `sudo hire-me`, `clear`. Có lịch sử lệnh (↑ / ↓), Tab để tự điền tên lệnh / dự án, Ctrl+L để xoá màn hình. Ai không muốn gõ thì bấm các gợi ý bên dưới.
 - **Âm lịch** cho lệnh `date` tính ngay trên trình duyệt theo thuật toán của Hồ Ngọc Đức ([`src/lunar.js`](src/lunar.js)).
 - **Chữ:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) cho toàn trang, đủ dấu tiếng Việt. Màu theo kiểu trình soạn code trên nền sáng: lời nhắc và điểm nhấn xanh lá (giữ từ bản nền tối), chuỗi vàng đất, khoá hồng sẫm, đường dẫn xanh dương.
@@ -56,7 +57,7 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền
 │   └── projects/         # Ảnh chụp giao diện các dự án
 ├── docs/screenshots/     # Ảnh dùng trong README
 ├── src/
-│   ├── components/       # Topbar (thanh tmux), Hero, Shell, About, ProjectGallery, Stack, ProjectPeek, Contact, Blocks...
+│   ├── components/       # Topbar (thanh tmux), Hero, Shell, Ticker (dải chữ chạy), About, ProjectGallery, Stack, ProjectPeek, Contact, Blocks...
 │   ├── lunar.js          # Đổi ngày dương sang âm lịch (lệnh date)
 │   ├── data.js           # Toàn bộ nội dung: kỹ năng, dự án, liên hệ...
 │   ├── techIcons.js      # Ghép tên công nghệ với logo

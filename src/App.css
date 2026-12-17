@@ -180,7 +180,8 @@ body {
 .t-hero {
   display: flex;
   align-items: center;
-  min-height: calc(100vh - 32px);
+  /* leave room for the ticker so it shows on the first screen */
+  min-height: calc(100vh - 32px - 150px);
   padding: 72px 0;
 }
 .t-hero-inner {
@@ -268,6 +269,77 @@ body {
 .t-socials svg {
   width: 18px;
   height: 18px;
+}
+
+/* ---------- Ticker: scrolling strips under the hero ---------- */
+
+.t-ticker {
+  padding: 18px 0 30px;
+  overflow: hidden;
+}
+.t-strip {
+  margin: 0 -24px;
+  padding: 11px 0;
+  overflow: hidden;
+  transform: rotate(-1.2deg);
+}
+.t-strip-track {
+  display: flex;
+  width: max-content;
+  animation: t-marquee 40s linear infinite;
+}
+.t-strip span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.t-strip span::after {
+  content: "//";
+  margin: 0 22px;
+  font-weight: 400;
+}
+.t-strip.is-dark {
+  color: var(--accent-bright);
+  background: var(--fg);
+}
+.t-strip.is-dark span::after {
+  color: var(--dim);
+}
+.t-strip.is-bright {
+  margin-top: -4px;
+  color: var(--fg);
+  background: var(--accent-bright);
+  transform: rotate(1deg);
+}
+.t-strip.is-bright span::after {
+  color: var(--accent-2);
+}
+.t-strip.is-plain {
+  margin-top: 4px;
+  color: var(--fg);
+  background: var(--panel);
+  border-block: 1px dashed var(--line-2);
+  transform: rotate(-0.5deg);
+}
+.t-strip.is-plain span::after {
+  color: var(--accent);
+}
+.t-strip.is-reverse .t-strip-track {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+.t-strip.is-plain .t-strip-track {
+  animation-duration: 48s;
+}
+.t-ticker:hover .t-strip-track {
+  animation-play-state: paused;
+}
+@keyframes t-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* ---------- Interactive shell ---------- */
@@ -1061,6 +1133,9 @@ a.t-links-row .t-links-name {
   }
   .t-selected {
     background-size: 100% 100%;
+    animation: none;
+  }
+  .t-strip-track {
     animation: none;
   }
   .t-card:hover {
