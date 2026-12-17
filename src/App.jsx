@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Welcome from "./components/Welcome.jsx";
 import Topbar from "./components/Topbar.jsx";
 import Hero from "./components/Hero.jsx";
-import Ticker from "./components/Ticker.jsx";
 import About from "./components/About.jsx";
 import ProjectGallery from "./components/ProjectGallery.jsx";
 import Stack from "./components/Stack.jsx";
@@ -37,7 +36,6 @@ export default function App() {
       <Topbar />
       <main>
         <Hero onOpen={openProject} />
-        <Ticker />
         <About />
         <ProjectGallery onOpen={openProject} />
         <Stack />
