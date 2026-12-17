@@ -892,10 +892,17 @@ a.t-links-row .t-links-name {
 .t-welcome-hint {
   font-size: 13px;
   color: var(--w-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+/* the ↵ key cap: a tight box so the glyph sits in its middle, not on the text baseline */
 .t-welcome-hint span {
-  margin-left: 4px;
+  display: inline-grid;
+  place-items: center;
+  height: 20px;
   padding: 0 6px;
+  line-height: 1;
   color: var(--w-fg);
   border: 1px solid rgba(139, 150, 163, 0.5);
   border-radius: 4px;
@@ -1086,9 +1093,12 @@ a.t-links-row .t-links-name {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.n-inline-icon,
-.n-inline-icon svg {
+.n-inline-icon {
   display: inline-flex;
+  align-self: center;
+}
+.n-inline-icon svg {
+  display: block;
   width: 15px;
   height: 15px;
 }

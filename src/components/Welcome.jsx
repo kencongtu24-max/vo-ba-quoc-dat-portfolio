@@ -115,7 +115,7 @@ export default function Welcome() {
               animate={{ opacity: 1 }}
               transition={{ delay: 1.9, duration: 0.5 }}
             >
-              Bấm phím bất kỳ để vào <span aria-hidden="true">↵</span>
+              Bấm <span>Enter</span> hoặc phím bất kỳ để vào
             </motion.p>
           </div>
 
