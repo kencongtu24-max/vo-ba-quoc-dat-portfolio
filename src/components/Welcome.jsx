@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Prompt } from "./Blocks.jsx";
+import { ICONS } from "./icons.jsx";
 import { itPersonalProjects, itSkills, location } from "../data.js";
 
 const KEY = "welcome-seen";
@@ -24,6 +25,8 @@ function alreadySeen() {
 }
 
 const EASE = [0.16, 1, 0.3, 1];
+// Key-cap icons over the title: web, stack, AI (lit, in the middle), world, code host.
+const KEYCAPS = [ICONS.code, ICONS.layers, ICONS.sparkle, ICONS.globe, ICONS.github];
 const SCROLL_KEYS = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 
 const word = (i) => ({
@@ -101,6 +104,20 @@ export default function Welcome() {
                 </motion.li>
               ))}
             </ul>
+
+            <div className="t-welcome-keys">
+              {KEYCAPS.map((icon, i) => (
+                <motion.span
+                  key={i}
+                  className="t-welcome-key"
+                  initial={{ opacity: 0, y: -18, scale: 0.6 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 0.85 + i * 0.08, ease: [0.34, 1.56, 0.64, 1] }}
+                >
+                  {icon}
+                </motion.span>
+              ))}
+            </div>
 
             <p className="t-welcome-title">
               <span className="t-welcome-line">

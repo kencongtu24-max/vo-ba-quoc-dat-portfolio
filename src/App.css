@@ -814,8 +814,10 @@ a.t-links-row .t-links-name {
 }
 .t-welcome-inner {
   display: grid;
+  justify-items: center;
   gap: 26px;
   width: min(760px, 100%);
+  text-align: center;
 }
 .t-welcome-cmd {
   font-size: 14px;
@@ -834,6 +836,8 @@ a.t-links-row .t-links-name {
 .t-welcome-boot {
   display: grid;
   gap: 4px;
+  width: min(560px, 100%);
+  text-align: left;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -858,9 +862,37 @@ a.t-links-row .t-links-name {
 .t-welcome-val {
   color: var(--w-fg);
 }
+/* Row of key-cap icons over the title; the middle one is lit. */
+.t-welcome-keys {
+  display: flex;
+  gap: 10px;
+  margin-bottom: -6px;
+}
+.t-welcome-key {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--w-fg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(139, 150, 163, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(139, 150, 163, 0.25);
+}
+.t-welcome-key:nth-child(3) {
+  color: var(--w-bg);
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  box-shadow: 0 3px 0 var(--accent-2), 0 0 28px rgba(126, 226, 168, 0.35);
+}
+.t-welcome-key svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
 .t-welcome-title {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 6px;
   font-size: clamp(29px, 6.4vw, 64px);
   font-weight: 800;
@@ -870,6 +902,7 @@ a.t-links-row .t-links-name {
 .t-welcome-line {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: baseline;
   gap: 0 0.42em;
 }
@@ -1193,6 +1226,14 @@ a.t-links-row .t-links-name {
   }
   .t-quote {
     padding: 22px 20px;
+  }
+  .t-welcome-key {
+    width: 40px;
+    height: 40px;
+  }
+  .t-welcome-key svg {
+    width: 18px;
+    height: 18px;
   }
   .t-status-clock,
   .t-status-session,
