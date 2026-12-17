@@ -32,14 +32,14 @@ export default function About() {
                 loading="lazy"
               />
               <figcaption>
-                <span className="c-blue">avatar.jpg</span> <span className="c-dim">560×700 · {location}</span>
+                <span className="c-link">avatar.jpg</span> <span className="c-dim">560×700 · {location}</span>
               </figcaption>
             </figure>
           </Reveal>
 
           <Reveal className="t-about-text" delay={0.08}>
             <p className="t-hello">
-              Xin chào, mình là <span className="c-amber">Võ Bá Quốc Đạt</span>.
+              Xin chào, mình là <span className="c-string">Võ Bá Quốc Đạt</span>.
             </p>
             <p className="t-lead">
               Sinh viên ngành Công nghệ Thông tin tại Trường Đại học Đông Á, định hướng Web &amp; Software Development. Mình

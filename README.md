@@ -8,7 +8,7 @@ Portfolio của mình — **sinh viên Công nghệ thông tin** tại Đại h�
 
 ## Nội dung trang
 
-Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log**: nền tối, chữ monospace, cả trang là một phiên làm việc trong shell. Mỗi mục là một câu lệnh và kết quả của nó; thanh trạng thái kiểu tmux ở cuối màn hình dùng để chuyển mục.
+Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền sáng: giấy trắng ngà, chữ monospace, cả trang là một phiên làm việc trong shell. Mỗi mục là một câu lệnh và kết quả của nó; thanh trạng thái kiểu tmux ở cuối màn hình dùng để chuyển mục.
 
 | Phần | Lệnh | Nội dung |
 |---|---|---|
@@ -35,7 +35,7 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log**: nề
 
 - **Shell ở đầu trang** chạy được các lệnh: `help`, `whoami`, `about`, `ls du-an`, `open <dự án>` (mở trang chi tiết), `stack`, `contact`, `cd <mục>` (cuộn tới mục), `date` (kèm âm lịch), `sudo hire-me`, `clear`. Có lịch sử lệnh (↑ / ↓), Tab để tự điền tên lệnh / dự án, Ctrl+L để xoá màn hình. Ai không muốn gõ thì bấm các gợi ý bên dưới.
 - **Âm lịch** cho lệnh `date` tính ngay trên trình duyệt theo thuật toán của Hồ Ngọc Đức ([`src/lunar.js`](src/lunar.js)).
-- **Chữ:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) cho toàn trang, đủ dấu tiếng Việt. Màu theo kiểu trình soạn code: lời nhắc xanh lá, chuỗi vàng, khoá hồng, đường dẫn xanh dương.
+- **Chữ:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) cho toàn trang, đủ dấu tiếng Việt. Màu theo kiểu trình soạn code trên nền sáng: lời nhắc đỏ gạch, chuỗi vàng đất, khoá hồng sẫm, đường dẫn xanh dương.
 - **Trang chi tiết dự án** mở như `less README.md`: ảnh bìa, thuộc tính (loại, trạng thái, website, mã nguồn, công nghệ) và danh sách chức năng. Đóng bằng phím `q`, Esc, nút đóng hoặc bấm ra ngoài; trên điện thoại trượt lên từ dưới.
 - **Logo công nghệ** lấy từ [Simple Icons](https://simpleicons.org/); logo màu quá tối tự đổi theo màu chữ.
 - Hiển thị tốt trên điện thoại; tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`), con trỏ thôi nhấp nháy.

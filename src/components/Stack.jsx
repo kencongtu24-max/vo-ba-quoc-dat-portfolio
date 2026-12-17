@@ -43,7 +43,7 @@ export default function Stack() {
                   {row.items.map((s, j) => (
                     <li key={s}>
                       <TechMark name={s} />
-                      <span className="c-amber">"{s}"</span>
+                      <span className="c-string">"{s}"</span>
                       {j < row.items.length - 1 && <span className="c-dim">,</span>}
                     </li>
                   ))}

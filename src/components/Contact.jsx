@@ -81,19 +81,19 @@ export default function Contact() {
               </p>
               <label className="t-field">
                 <span>
-                  <span className="c-green">?</span> Họ và tên:
+                  <span className="c-accent">?</span> Họ và tên:
                 </span>
                 <input required autoComplete="name" value={form.name} onChange={set("name")} />
               </label>
               <label className="t-field">
                 <span>
-                  <span className="c-green">?</span> Email / số điện thoại:
+                  <span className="c-accent">?</span> Email / số điện thoại:
                 </span>
                 <input autoComplete="email" value={form.reply} onChange={set("reply")} />
               </label>
               <label className="t-field t-field-area">
                 <span>
-                  <span className="c-green">?</span> Lời nhắn:
+                  <span className="c-accent">?</span> Lời nhắn:
                 </span>
                 <textarea required rows={4} value={form.message} onChange={set("message")} />
               </label>

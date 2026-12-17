@@ -45,7 +45,7 @@ function projectList() {
     <>
       {PROJECTS.map((p) => (
         <div key={p.slug} className="t-out-row">
-          <span className={p.link ? "c-green" : "c-dim"}>{p.link ? "●" : "○"}</span> <span className="c-blue">{p.slug}/</span>
+          <span className={p.link ? "c-accent" : "c-dim"}>{p.link ? "●" : "○"}</span> <span className="c-link">{p.slug}/</span>
           <span className="c-dim"> {p.tag}</span>
         </div>
       ))}
@@ -64,31 +64,31 @@ function run(line, { onOpen, opener, clear }) {
     case "help":
       return HELP.map(([c, d]) => (
         <div key={c} className="t-out-row">
-          <span className="c-green t-out-cmd">{c}</span>
+          <span className="c-accent t-out-cmd">{c}</span>
           <span className="c-dim">{d}</span>
         </div>
       ));
     case "whoami":
       return (
         <>
-          <span className="c-amber">Võ Bá Quốc Đạt</span> · Sinh viên CNTT · Full-stack Web Developer · {location}
+          <span className="c-string">Võ Bá Quốc Đạt</span> · Sinh viên CNTT · Full-stack Web Developer · {location}
         </>
       );
     case "about":
       return headline;
     case "ls":
       if (/^(du-an|projects?)\/?$/.test(arg)) return projectList();
-      if (arg && !SECTIONS.includes(arg.replace(/\/$/, ""))) return <span className="c-red">ls: {arg}: không có thư mục này</span>;
+      if (arg && !SECTIONS.includes(arg.replace(/\/$/, ""))) return <span className="c-error">ls: {arg}: không có thư mục này</span>;
       return (
         <>
-          <span>gioi-thieu.md</span> <span className="c-blue">du-an/</span> <span>cong-nghe.json</span>{" "}
-          <span className="c-green">lien-he.sh</span>
+          <span>gioi-thieu.md</span> <span className="c-link">du-an/</span> <span>cong-nghe.json</span>{" "}
+          <span className="c-accent">lien-he.sh</span>
         </>
       );
     case "open": {
       const key = slug(arg);
       const p = PROJECTS.find((x) => x.slug === key) || (key && PROJECTS.find((x) => x.slug.startsWith(key)));
-      if (!p) return <span className="c-red">open: không tìm thấy dự án “{arg}”. Thử “ls du-an”.</span>;
+      if (!p) return <span className="c-error">open: không tìm thấy dự án “{arg}”. Thử “ls du-an”.</span>;
       if (!p.features) return <span className="c-dim">{p.title}: chưa có trang chi tiết.</span>;
       onOpen(p, opener);
       return <span className="c-dim">Đang mở {p.title}…</span>;
@@ -96,7 +96,7 @@ function run(line, { onOpen, opener, clear }) {
     case "stack":
       return itSkills.map((row) => (
         <div key={row.cat} className="t-out-row">
-          <span className="c-pink t-out-cmd">{row.cat.toLowerCase()}</span>
+          <span className="c-key t-out-cmd">{row.cat.toLowerCase()}</span>
           <span>{row.items.join(", ")}</span>
         </div>
       ));
@@ -117,7 +117,7 @@ function run(line, { onOpen, opener, clear }) {
         window.scrollTo({ top: 0, behavior: "smooth" });
         return null;
       }
-      if (!SECTIONS.includes(target)) return <span className="c-red">cd: không có mục “{arg}”. Có: {SECTIONS.join(", ")}</span>;
+      if (!SECTIONS.includes(target)) return <span className="c-error">cd: không có mục “{arg}”. Có: {SECTIONS.join(", ")}</span>;
       document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
       return null;
     }
@@ -145,21 +145,21 @@ function run(line, { onOpen, opener, clear }) {
           <>
             <div className="c-dim">[sudo] mật khẩu cho dat: ********</div>
             <div>
-              <span className="c-green">Đã cấp quyền.</span> Gửi lời mời thực tập / dự án về{" "}
+              <span className="c-accent">Đã cấp quyền.</span> Gửi lời mời thực tập / dự án về{" "}
               <a href={EMAIL.href}>{EMAIL.value}</a> nhé.
             </div>
           </>
         );
-      if (/^rm\b/.test(arg)) return <span className="c-amber">Không được đâu. Portfolio này chỉ cho đọc.</span>;
-      return <span className="c-red">sudo: {arg || "thiếu lệnh"}: không có quyền</span>;
+      if (/^rm\b/.test(arg)) return <span className="c-string">Không được đâu. Portfolio này chỉ cho đọc.</span>;
+      return <span className="c-error">sudo: {arg || "thiếu lệnh"}: không có quyền</span>;
     case "rm":
-      return <span className="c-amber">Không được đâu. Portfolio này chỉ cho đọc.</span>;
+      return <span className="c-string">Không được đâu. Portfolio này chỉ cho đọc.</span>;
     case "exit":
       return <span className="c-dim">Còn nhiều thứ để xem lắm, ở lại chút nhé.</span>;
     default:
       return (
         <>
-          <span className="c-red">zsh: command not found: {cmd}</span>
+          <span className="c-error">zsh: command not found: {cmd}</span>
           <div className="c-dim">Gõ “help” để xem các lệnh.</div>
         </>
       );
@@ -230,7 +230,7 @@ export default function Shell({ onOpen }) {
       </div>
       <div className="t-shell-body" ref={bodyRef} onClick={() => window.getSelection()?.isCollapsed && inputRef.current?.focus()}>
         <p className="t-shell-motd">
-          Chào bạn! Đây là một shell nhỏ chạy thật. Gõ <span className="c-green">help</span> rồi Enter, hoặc bấm một gợi ý bên
+          Chào bạn! Đây là một shell nhỏ chạy thật. Gõ <span className="c-accent">help</span> rồi Enter, hoặc bấm một gợi ý bên
           dưới.
         </p>
         <div aria-live="polite">

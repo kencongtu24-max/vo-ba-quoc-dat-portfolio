@@ -1,22 +1,22 @@
-/* Terminal palette: a dark shell, phosphor-green prompt and the syntax colours of a code editor. */
+/* Light terminal palette: an ivory "paper" shell, black ink, brick-red prompt and print-safe syntax colours. */
 :root {
-  --bg: #0c0f0e;
-  --bg-2: #111614;
-  --panel: #151b19;
-  --line: #25302b;
-  --line-2: #36453e;
-  --fg: #d9e2dd;
-  --fg-2: #a9b5af;
-  --dim: #7d8b84;
-  --green: #7ee2a8;
-  --green-deep: #3fae72;
-  --amber: #f0c674;
-  --blue: #82b8ff;
-  --pink: #f29bb6;
-  --red: #ff7b72;
+  --bg: #f6f2e9;
+  --bg-2: #eee8dc;
+  --panel: #fbf9f3;
+  --line: #ddd5c5;
+  --line-2: #c5baa5;
+  --fg: #1f1d1a;
+  --fg-2: #4d4840;
+  --dim: #736b5f;
+  --accent: #b3402a;
+  --accent-2: #8a2f1d;
+  --string: #865800;
+  --key: #9c2f66;
+  --link: #2356a3;
+  --error: #c0262d;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -84,12 +84,12 @@ svg {
 }
 
 ::selection {
-  background: var(--green);
+  background: var(--accent);
   color: var(--bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 

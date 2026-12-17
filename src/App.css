@@ -15,23 +15,23 @@ body {
 
 /* ---------- Syntax colours ---------- */
 
-.c-green {
-  color: var(--green);
+.c-accent {
+  color: var(--accent);
 }
 .c-dim {
   color: var(--dim);
 }
-.c-amber {
-  color: var(--amber);
+.c-string {
+  color: var(--string);
 }
-.c-blue {
-  color: var(--blue);
+.c-link {
+  color: var(--link);
 }
-.c-pink {
-  color: var(--pink);
+.c-key {
+  color: var(--key);
 }
-.c-red {
-  color: var(--red);
+.c-error {
+  color: var(--error);
 }
 
 /* ---------- Prompt and commands ---------- */
@@ -47,10 +47,10 @@ body {
 }
 .t-user {
   font-weight: 700;
-  color: var(--green);
+  color: var(--accent);
 }
 .t-path {
-  color: var(--blue);
+  color: var(--link);
 }
 .t-typed {
   display: inline-block;
@@ -71,7 +71,7 @@ body {
   height: 0.92em;
   margin-left: 0.12em;
   vertical-align: -0.08em;
-  background: var(--green);
+  background: var(--accent);
   animation: t-blink 1.1s steps(1) infinite;
 }
 @keyframes t-blink {
@@ -98,8 +98,8 @@ body {
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 .t-btn:hover {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .t-btn svg {
   width: 16px;
@@ -108,13 +108,13 @@ body {
 .t-btn-solid {
   font-weight: 700;
   color: var(--bg);
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .t-btn-solid:hover {
   color: var(--bg);
-  background: #a8f0c6;
-  border-color: #a8f0c6;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
 }
 
 /* ---------- Status line (nav) ---------- */
@@ -128,7 +128,7 @@ body {
   height: 32px;
   font-size: 13px;
   color: var(--bg);
-  background: var(--green);
+  background: var(--accent);
 }
 .t-status-session,
 .t-status-clock {
@@ -139,7 +139,7 @@ body {
   white-space: nowrap;
 }
 .t-status-session {
-  background: var(--green-deep);
+  background: var(--accent-2);
 }
 .t-status-nav {
   display: flex;
@@ -155,11 +155,11 @@ body {
   transition: background-color 0.15s ease;
 }
 .t-status-nav a:hover {
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.14);
 }
 .t-status-nav a[aria-current] {
   font-weight: 700;
-  color: var(--green);
+  color: var(--accent);
   background: var(--bg);
 }
 .t-status-nav span {
@@ -197,7 +197,7 @@ body {
 }
 .t-hero-title > span {
   display: block;
-  color: var(--green);
+  color: var(--accent);
 }
 .t-hero-role {
   margin-top: 22px;
@@ -219,12 +219,12 @@ body {
   display: flex;
 }
 .t-stats dt {
-  color: var(--pink);
+  color: var(--key);
 }
 .t-stats dd {
   margin: 0;
   font-weight: 700;
-  color: var(--amber);
+  color: var(--string);
 }
 .t-actions {
   display: flex;
@@ -248,8 +248,8 @@ body {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .t-socials a:hover {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .t-socials svg {
   width: 18px;
@@ -263,7 +263,7 @@ body {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 30px 60px -36px rgba(70, 45, 20, 0.35);
 }
 .t-shell-bar,
 .t-file-bar,
@@ -299,7 +299,7 @@ body {
   overflow-wrap: anywhere;
 }
 .t-shell-out a {
-  color: var(--blue);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -325,7 +325,7 @@ body {
   background: transparent;
   border: 0;
   outline: none;
-  caret-color: var(--green);
+  caret-color: var(--accent);
 }
 .t-shell-hints {
   display: flex;
@@ -345,8 +345,8 @@ body {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .t-shell-hints button:hover {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ---------- Section heads ---------- */
@@ -366,7 +366,7 @@ body {
 }
 .t-title::before {
   content: "# ";
-  color: var(--green-deep);
+  color: var(--accent-2);
 }
 .t-subtitle {
   max-width: 72ch;
@@ -433,11 +433,11 @@ body {
   gap: 0 1ch;
 }
 .t-yaml dt {
-  color: var(--pink);
+  color: var(--key);
 }
 .t-yaml dd {
   margin: 0;
-  color: var(--amber);
+  color: var(--string);
 }
 .t-minihead {
   margin: 30px 0 8px;
@@ -446,7 +446,7 @@ body {
 }
 .t-minihead::before {
   content: "## ";
-  color: var(--green-deep);
+  color: var(--accent-2);
 }
 .t-list {
   margin: 0 0 28px;
@@ -463,7 +463,7 @@ body {
   content: "-";
   position: absolute;
   left: 0;
-  color: var(--green);
+  color: var(--accent);
 }
 .t-quote {
   margin: 72px 0 0;
@@ -477,7 +477,7 @@ body {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.035em;
-  color: var(--green);
+  color: var(--accent);
 }
 .t-quote-tag::before {
   content: "> ";
@@ -506,7 +506,7 @@ body {
   transition: border-color 0.2s ease, transform 0.25s var(--ease);
 }
 .t-card:hover {
-  border-color: var(--green-deep);
+  border-color: var(--accent-2);
   transform: translateY(-3px);
 }
 .t-card-path {
@@ -521,7 +521,7 @@ body {
   color: var(--dim);
 }
 .t-badge.is-live {
-  color: var(--green);
+  color: var(--accent);
 }
 .t-card-cover {
   padding: 12px 12px 0;
@@ -581,7 +581,7 @@ body {
 .t-link-btn {
   padding: 4px 0;
   font-size: inherit;
-  color: var(--green);
+  color: var(--accent);
   background: none;
   border: 0;
 }
@@ -594,7 +594,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--blue);
+  color: var(--link);
 }
 .t-card-live svg {
   width: 14px;
@@ -625,13 +625,13 @@ body {
 .t-json-key {
   font-size: inherit;
   font-weight: 500;
-  color: var(--blue);
+  color: var(--link);
 }
 .t-json-key span {
   color: var(--fg-2);
 }
 .t-json-key span:first-child {
-  color: var(--blue);
+  color: var(--link);
 }
 .t-json-items {
   display: flex;
@@ -678,7 +678,7 @@ a.t-links-row:hover {
   background: var(--bg-2);
 }
 a.t-links-row:hover .t-links-value {
-  color: var(--green);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -687,7 +687,7 @@ a.t-links-row:hover .t-links-value {
   color: var(--dim);
 }
 .t-links-name {
-  color: var(--blue);
+  color: var(--link);
 }
 a.t-links-row .t-links-name {
   font-style: italic;
@@ -710,19 +710,19 @@ a.t-links-row .t-links-name {
   width: 100%;
   padding: 4px 0 4px 2ch;
   font: inherit;
-  color: var(--amber);
+  color: var(--string);
   background: transparent;
   border: 0;
   border-bottom: 1px dashed var(--line-2);
   border-radius: 0;
   resize: vertical;
-  caret-color: var(--green);
+  caret-color: var(--accent);
   transition: border-color 0.15s ease;
 }
 .t-field input:focus,
 .t-field textarea:focus {
   outline: none;
-  border-bottom: 1px solid var(--green);
+  border-bottom: 1px solid var(--accent);
 }
 .t-form .t-btn {
   justify-self: start;
@@ -748,7 +748,7 @@ a.t-links-row .t-links-name {
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--green);
+  color: var(--accent);
 }
 .t-footer-copy {
   margin-top: 6px;
@@ -765,7 +765,7 @@ a.t-links-row .t-links-name {
   display: grid;
   place-items: center;
   padding: 32px 32px 64px;
-  background: rgba(5, 7, 6, 0.78);
+  background: rgba(31, 29, 26, 0.55);
   backdrop-filter: blur(2px);
 }
 .n-peek {
@@ -777,7 +777,7 @@ a.t-links-row .t-links-name {
   background: var(--panel);
   border: 1px solid var(--line-2);
   border-radius: 8px;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 40px 90px -30px rgba(40, 25, 10, 0.5);
 }
 .n-peek-bar {
   display: flex;
@@ -811,8 +811,8 @@ a.t-links-row .t-links-name {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .n-icon-btn:hover {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .n-icon-key {
   padding: 0 5px;
@@ -838,7 +838,7 @@ a.t-links-row .t-links-name {
   position: absolute;
   inset: auto 0 0;
   padding: 140px 28px 22px;
-  background: linear-gradient(rgba(21, 27, 25, 0), rgba(21, 27, 25, 0.97) 62%);
+  background: linear-gradient(rgba(251, 249, 243, 0), rgba(251, 249, 243, 0.97) 62%);
 }
 .n-peek-body {
   padding: 24px 28px 36px;
@@ -846,7 +846,7 @@ a.t-links-row .t-links-name {
 .n-peek-kicker {
   display: block;
   font-size: 12.5px;
-  color: var(--green);
+  color: var(--accent);
 }
 .n-peek-kicker::before {
   content: "// ";
@@ -861,7 +861,7 @@ a.t-links-row .t-links-name {
 }
 .n-peek-title::before {
   content: "# ";
-  color: var(--green-deep);
+  color: var(--accent-2);
 }
 .n-peek-desc {
   max-width: 68ch;
@@ -885,7 +885,7 @@ a.t-links-row .t-links-name {
   border-bottom: 1px dashed var(--line);
 }
 .n-prop-label {
-  color: var(--pink);
+  color: var(--key);
 }
 .n-tags {
   display: flex;
@@ -903,8 +903,8 @@ a.t-links-row .t-links-name {
   border-radius: 3px;
 }
 .n-tag-live {
-  color: var(--green);
-  border-color: var(--green-deep);
+  color: var(--accent);
+  border-color: var(--accent-2);
 }
 .n-tag-muted {
   color: var(--dim);
@@ -918,7 +918,7 @@ a.t-links-row .t-links-name {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--blue);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -935,7 +935,7 @@ a.t-links-row .t-links-name {
 }
 .n-subheading::before {
   content: "## ";
-  color: var(--green-deep);
+  color: var(--accent-2);
 }
 .n-bullets {
   margin: 0;
@@ -952,7 +952,7 @@ a.t-links-row .t-links-name {
   content: "-";
   position: absolute;
   left: 0;
-  color: var(--green);
+  color: var(--accent);
 }
 
 /* ---------- Responsive ---------- */
