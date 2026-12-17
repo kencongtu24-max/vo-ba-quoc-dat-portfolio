@@ -9,7 +9,6 @@ const pad = (n) => String(n).padStart(2, "0");
 
 const STATS = [
   ["du_an", pad(itPersonalProjects.length)],
-  ["dang_chay", pad(itPersonalProjects.filter((p) => p.link).length)],
   ["cong_nghe", itSkills.reduce((n, row) => n + row.items.length, 0)],
 ];
 
