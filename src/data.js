@@ -77,6 +77,40 @@ export const itPersonalProjects = [
   },
   {
     tag: "Ứng dụng AI",
+    title: "VietHeritage AI",
+    repo: "https://github.com/kencongtu24-max/VietHeritageAI",
+    image: "projects/vietheritage-ai.jpg",
+    desc: "Trợ lý di sản cho phố cổ Hội An: chụp ảnh nhận diện di tích, đọc chữ Hán, trò chuyện với hiện vật — câu nào chưa chắc thì nói rõ là chưa chắc.",
+    features: [
+      "Làm cho Hackathon GDG DevFest Miền Trung 2026, nhóm 2 người; mình là trưởng nhóm, phụ trách Backend / AI.",
+      "Ống kính di sản: Gemini so ảnh với danh mục di tích, độ tin cậy thấp hoặc ngoài danh mục thì không nêu tên.",
+      "Lớp chống bịa: code kiểm tra trích dẫn và con số, thêm một agent kiểm chứng, rồi mới gắn nhãn ✅ / ⚠️ cho từng câu.",
+      "Đọc chữ Hán trên hoành phi, câu đối: đối chiếu với câu khắc có nguồn và dữ liệu Unihan.",
+      "Năm hiện vật nhập vai kể chuyện, hỏi và nghe trả lời bằng giọng nói.",
+      "Lịch trình đi bộ theo thời gian, ngân sách, giờ mở cửa, vẽ tuyến lên bản đồ.",
+      "Giao diện tiếng Việt, Anh, Trung; cài được lên điện thoại (PWA); Gemini lỗi thì chuyển sang hiện nguyên văn tư liệu.",
+    ],
+    tools: ["Python", "FastAPI", "Gemini", "Google ADK", "JavaScript", "PWA", "Web Speech API", "Google Maps", "Leaflet", "Docker"],
+  },
+  {
+    tag: "Nghiên cứu khoa học",
+    title: "Viết chữ Hán",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/viet-chu-han.jpg",
+    desc: "Viết một chữ Hán lên màn hình, mô hình CNN tự huấn luyện nhận ra chữ và trả về âm Hán-Việt, pinyin, nghĩa tiếng Việt.",
+    features: [
+      "Đề tài nghiên cứu khoa học sinh viên tại Đại học Đông Á: đánh giá các mô hình CNN cho tra cứu chữ Hán viết tay.",
+      "Nhận diện 3.755 chữ, phủ toàn bộ chữ HSK 1–6; sau mỗi nét hiện 5 gợi ý, không chắc thì nhắc người học tự chọn.",
+      "Huấn luyện và so sánh 6 kiến trúc CNN trên CASIA-HWDB / OLHWDB, lặp nhiều seed; bản ResNet-18 đang dùng đạt khoảng 96,7% top-1 trên tập kiểm thử HWDB.",
+      "Server vẽ nét bằng đúng hàm tiền xử lý lúc huấn luyện rồi chạy mô hình ONNX.",
+      "Chi tiết chữ: phát âm, cấp HSK, số nét, bộ thủ, phồn thể, hoạt ảnh thứ tự nét và từ thường gặp.",
+      "Sổ chữ lưu các chữ đã tra, tìm theo chữ Hán, âm Hán-Việt, pinyin hoặc nghĩa; giao diện sáng / tối.",
+      "Một mã nguồn Expo cho web, Android và iOS.",
+    ],
+    tools: ["React Native", "Expo", "TypeScript", "Python", "FastAPI", "PyTorch", "ONNX Runtime", "SQLite", "Kaggle", "Docker"],
+  },
+  {
+    tag: "Ứng dụng AI",
     title: "AIStudyAssistant",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
     desc: "Biến tài liệu học thành gia sư riêng: hỏi đáp có trích nguồn, tóm tắt, quiz, flashcard và kế hoạch ôn thi do AI soạn.",
@@ -248,6 +282,53 @@ export const itPersonalProjects = [
       "Nút liên hệ Zalo / Gọi điện, màu sắc riêng cho từng làng, hiển thị tốt trên điện thoại.",
     ],
     tools: ["React 18", "Vite 5", "Web Audio API", "Media Session API", "VieNeu-TTS", "CosyVoice 2", "Whisper", "FFmpeg", "Google Maps"],
+  },
+  {
+    tag: "Website bán hàng",
+    title: "NexTech",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/nextech.jpg",
+    desc: "Giao diện cửa hàng điện thoại và phụ kiện với mô hình điện thoại 3D, đi trọn luồng từ chọn máy, giỏ hàng đến tra cứu đơn.",
+    features: [
+      "Mô hình điện thoại 3D dựng bằng Three.js ngay ở đầu trang.",
+      "Cửa hàng lọc theo danh mục, thương hiệu, khoảng giá; tìm kiếm và 6 kiểu sắp xếp, bộ lọc lưu trên đường dẫn.",
+      "Trang sản phẩm chọn màu, dung lượng; giá tự đổi theo dung lượng.",
+      "Giỏ hàng, mã giảm giá, chọn cách giao hàng và thanh toán, đặt đơn và tra cứu đơn.",
+      "Danh sách yêu thích, tài khoản, tin tức, hỏi đáp và các trang chính sách.",
+      "Bản demo frontend: sản phẩm mẫu, giỏ hàng và đơn hàng lưu trên trình duyệt, chưa có thanh toán thật.",
+    ],
+    tools: ["React 18", "Vite", "React Router", "Three.js", "React Three Fiber", "localStorage"],
+  },
+  {
+    tag: "Website du lịch",
+    title: "TripNest",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/tripnest.jpg",
+    desc: "Website tour du lịch Việt Nam: tìm tour, xem lịch trình từng ngày, đặt chỗ và tự tra cứu hoặc hủy đơn.",
+    features: [
+      "Tìm tour và điểm đến không cần gõ dấu; lọc theo vùng miền, thời gian, giá và sắp xếp.",
+      "Trang tour có thư viện ảnh, lịch trình từng ngày, dịch vụ bao gồm và chọn số khách.",
+      "Đặt tour: kiểm tra thông tin nhập, tính giá người lớn / trẻ em và tiền cọc, cấp mã đơn.",
+      "Tra cứu đơn bằng mã và số điện thoại; hủy đơn có báo mức hoàn tiền theo số ngày còn lại.",
+      "Tour yêu thích, trang điểm đến, blog, chính sách và liên hệ.",
+      "Bản demo frontend: tour mẫu, đơn đặt lưu trên trình duyệt, chưa có thanh toán thật.",
+    ],
+    tools: ["React 19", "Vite", "React Router", "localStorage"],
+  },
+  {
+    tag: "Website giới thiệu",
+    title: "Momentia",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/momentia.jpg",
+    desc: "Website studio chụp ảnh cưới: bộ sưu tập ảnh, bảng giá theo gói, cẩm nang cưới và form đặt lịch.",
+    features: [
+      "Bộ sưu tập lọc theo thể loại, xem ảnh phóng to và chuyển ảnh bằng phím mũi tên.",
+      "Bảng giá 3 gói chụp, dịch vụ lẻ và chính sách; bấm chọn gói thì form đặt lịch điền sẵn gói đó.",
+      "Form đặt lịch kiểm tra số điện thoại, email, ngày cưới rồi mở ứng dụng email với nội dung soạn sẵn.",
+      "Cẩm nang cưới, quy trình làm việc, câu hỏi thường gặp, bản đồ và nút gọi / Zalo.",
+      "Toàn bộ nội dung nằm trong một file dữ liệu để dễ thay; hiện dùng thông tin studio và ảnh mẫu.",
+    ],
+    tools: ["React 18", "Vite", "React Router", "CSS"],
   },
 ];
 

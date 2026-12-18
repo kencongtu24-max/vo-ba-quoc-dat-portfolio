@@ -62,7 +62,7 @@ export default function ProjectGallery({ onOpen }) {
         <SectionHead
           cmd="ls -la ~/du-an"
           title="Dự án"
-          subtitle={`${PROJECTS.length} sản phẩm mình tự tay làm từ ý tưởng đến lúc chạy thật. Bấm “open” để xem chức năng và công nghệ.`}
+          subtitle={`${PROJECTS.length} sản phẩm mình đã làm, từ ứng dụng AI, hệ thống quản lý đến website. Bấm “open” để xem chức năng và công nghệ.`}
           id="projects-title"
         />
         <div className="t-cards">
