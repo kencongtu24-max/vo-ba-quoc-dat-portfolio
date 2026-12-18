@@ -41,6 +41,124 @@ export const itSkills = [
 
 export const itPersonalProjects = [
   {
+    tag: "Website bán hàng",
+    title: "NexTech",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/nextech.jpg",
+    desc: "Giao diện cửa hàng điện thoại và phụ kiện với mô hình điện thoại 3D, đi trọn luồng từ chọn máy, giỏ hàng đến tra cứu đơn.",
+    features: [
+      "Mô hình điện thoại 3D dựng bằng Three.js ngay ở đầu trang.",
+      "Cửa hàng lọc theo danh mục, thương hiệu, khoảng giá; tìm kiếm và 6 kiểu sắp xếp, bộ lọc lưu trên đường dẫn.",
+      "Trang sản phẩm chọn màu, dung lượng; giá tự đổi theo dung lượng.",
+      "Giỏ hàng, mã giảm giá, chọn cách giao hàng và thanh toán, đặt đơn và tra cứu đơn.",
+      "Danh sách yêu thích, tài khoản, tin tức, hỏi đáp và các trang chính sách.",
+      "Bản demo frontend: sản phẩm mẫu, giỏ hàng và đơn hàng lưu trên trình duyệt, chưa có thanh toán thật.",
+    ],
+    tools: ["React 18", "Vite", "React Router", "Three.js", "React Three Fiber", "localStorage"],
+  },
+  {
+    tag: "Website du lịch",
+    title: "TripNest",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/tripnest.jpg",
+    desc: "Website tour du lịch Việt Nam: tìm tour, xem lịch trình từng ngày, đặt chỗ và tự tra cứu hoặc hủy đơn.",
+    features: [
+      "Tìm tour và điểm đến không cần gõ dấu; lọc theo vùng miền, thời gian, giá và sắp xếp.",
+      "Trang tour có thư viện ảnh, lịch trình từng ngày, dịch vụ bao gồm và chọn số khách.",
+      "Đặt tour: kiểm tra thông tin nhập, tính giá người lớn / trẻ em và tiền cọc, cấp mã đơn.",
+      "Tra cứu đơn bằng mã và số điện thoại; hủy đơn có báo mức hoàn tiền theo số ngày còn lại.",
+      "Tour yêu thích, trang điểm đến, blog, chính sách và liên hệ.",
+      "Bản demo frontend: tour mẫu, đơn đặt lưu trên trình duyệt, chưa có thanh toán thật.",
+    ],
+    tools: ["React 19", "Vite", "React Router", "localStorage"],
+  },
+  {
+    tag: "Website giới thiệu",
+    title: "Momentia",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    image: "projects/momentia.jpg",
+    desc: "Website studio chụp ảnh cưới: bộ sưu tập ảnh, bảng giá theo gói, cẩm nang cưới và form đặt lịch.",
+    features: [
+      "Bộ sưu tập lọc theo thể loại, xem ảnh phóng to và chuyển ảnh bằng phím mũi tên.",
+      "Bảng giá 3 gói chụp, dịch vụ lẻ và chính sách; bấm chọn gói thì form đặt lịch điền sẵn gói đó.",
+      "Form đặt lịch kiểm tra số điện thoại, email, ngày cưới rồi mở ứng dụng email với nội dung soạn sẵn.",
+      "Cẩm nang cưới, quy trình làm việc, câu hỏi thường gặp, bản đồ và nút gọi / Zalo.",
+      "Toàn bộ nội dung nằm trong một file dữ liệu để dễ thay; hiện dùng thông tin studio và ảnh mẫu.",
+    ],
+    tools: ["React 18", "Vite", "React Router", "CSS"],
+  },
+  {
+    tag: "Website giới thiệu",
+    title: "HeritageGo Hội An",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    desc: "Hướng dẫn viên thuyết minh 5 ngôn ngữ cho Làng gốm Thanh Hà và Làng rau Trà Quế — công trình Chuyển đổi số của tuổi trẻ ĐH Đông Á.",
+    link: "https://huongdanvien.tuoitredaihocdonga.org.vn",
+    image: "projects/heritagego.jpg",
+    features: [
+      "Thuyết minh thu sẵn 5 ngôn ngữ (Việt, Anh, Trung, Nhật, Hàn), khoảng 189 phút âm thanh cho hai làng nghề.",
+      "Nghe từng mục hoặc toàn bài; tự mở và cuộn tới mục đang đọc, đổi ngôn ngữ vẫn nghe tiếp đúng mục.",
+      "Điều khiển từ màn hình khóa, tai nghe (Media Session) và phím tắt.",
+      "Trình phát cố định: tua, chỉnh tốc độ 0,75×–1,5×, tự chuyển mục, nhớ chỗ đang nghe khi mở lại trang.",
+      "Thư viện ảnh phóng to, vuốt chuyển ảnh; bản đồ Google Maps có nút chỉ đường.",
+      "Nhạc nền acoustic phát lặp, tự tạm dừng khi chuyển tab, bật/tắt và ghi nhớ lựa chọn.",
+      "Nút liên hệ Zalo / Gọi điện, màu sắc riêng cho từng làng, hiển thị tốt trên điện thoại.",
+    ],
+    tools: ["React 18", "Vite 5", "Web Audio API", "Media Session API", "VieNeu-TTS", "CosyVoice 2", "Whisper", "FFmpeg", "Google Maps"],
+  },
+  {
+    tag: "Ứng dụng quản lý",
+    title: "FinFlow",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    desc: "Quản lý chi tiêu gọn như một tờ lịch bóc: ngân sách, mục tiêu tiết kiệm, báo cáo trực quan — dữ liệu chỉ nằm trên máy bạn.",
+    link: "https://quan-ly-chi-tieu-gilt.vercel.app/#/dashboard",
+    image: "projects/finflow.jpg",
+    features: [
+      "Trang Tổng quan dạng lịch bóc: số đã chi hôm nay, lịch tháng tô màu theo mức chi, nhận xét nhanh về chi tiêu.",
+      "Tổng quan số dư, thu nhập, chi tiêu, tiết kiệm; biểu đồ 6 tháng, ngân sách và các khoản sắp tới.",
+      "Thêm, sửa, xoá thu – chi có hoàn tác; lịch sử giao dịch tìm kiếm không dấu, lọc và sắp xếp.",
+      "Danh mục tuỳ chỉnh biểu tượng, màu; ngân sách theo tháng và theo danh mục, cảnh báo sắp hết / vượt.",
+      "Chi cố định hằng tuần / tháng / năm, tự ghi nhận giao dịch khi đến hạn.",
+      "Báo cáo theo ngày, tháng, danh mục, so sánh với kỳ trước; mỗi biểu đồ có dạng bảng đi kèm.",
+      "Tìm kiếm nhanh ⌘K, giao diện sáng / tối, xuất CSV, PDF, JSON để sao lưu và khôi phục.",
+      "Nhiều tài khoản (tiền mặt, ngân hàng, ví điện tử, thẻ), chuyển tiền giữa các tài khoản.",
+      "Mục tiêu tiết kiệm: nạp / rút, theo dõi tiến độ, tính số tiền cần góp mỗi tháng.",
+    ],
+    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "localStorage"],
+  },
+  {
+    tag: "Ứng dụng quản lý",
+    title: "CenterX",
+    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
+    link: "https://centerx-cyan.vercel.app",
+    image: "projects/centerx.jpg",
+    desc: "Vận hành trung tâm giáo dục ngoài giờ trọn gói: lớp học, điểm danh, học phí, công nợ và cổng thông tin riêng cho phụ huynh.",
+    features: [
+      "Điểm danh theo buổi: tự cộng buổi đã dạy, tính % chuyên cần, vắng thì tạo yêu cầu học bù và báo phụ huynh.",
+      "Cổng phụ huynh: lịch học, điểm danh, học bạ, ảnh lớp, học phí và nhắn tin với giáo viên.",
+      "Học phí: gói học, hoá đơn, công nợ tự tính quá hạn, thu nhiều lần, in phiếu thu; sổ thu – chi theo tháng, xuất CSV.",
+      "Phân quyền 5 vai trò (Admin, Quản lý, Giáo viên, Tư vấn viên, Phụ huynh), kiểm tra quyền ở server; nhật ký thao tác trước / sau.",
+      "Bảo mật: mật khẩu bcrypt, JWT trong cookie httpOnly, giới hạn đăng nhập sai, bắt đổi mật khẩu lần đầu.",
+      "Lịch làm việc theo tuần (lịch dạy, ca làm, lịch hẹn), tự sinh các buổi còn lại của lớp theo lịch cố định.",
+      "Chuyển học viên học thử thành học viên chính thức: tạo hồ sơ, xếp lớp và hoá đơn học phí.",
+      "Báo cáo học viên, chuyển đổi học thử, chuyên cần, thu – chi, công nợ, giờ dạy; sao lưu CSDL tự động hằng ngày.",
+      "Tài liệu theo lớp, tài liệu chung và nội bộ; thông báo trong ứng dụng kèm hàng đợi SMS / Zalo cho phụ huynh.",
+    ],
+    tools: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "JWT",
+      "bcrypt",
+      "Docker Compose",
+      "Caddy",
+      "Vercel",
+      "Neon",
+      "Node Test Runner",
+    ],
+  },
+  {
     tag: "Ứng dụng AI",
     title: "PersonalAIAgentPro",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
@@ -129,26 +247,6 @@ export const itPersonalProjects = [
   },
   {
     tag: "Ứng dụng quản lý",
-    title: "FinFlow",
-    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    desc: "Quản lý chi tiêu gọn như một tờ lịch bóc: ngân sách, mục tiêu tiết kiệm, báo cáo trực quan — dữ liệu chỉ nằm trên máy bạn.",
-    link: "https://quan-ly-chi-tieu-gilt.vercel.app/#/dashboard",
-    image: "projects/finflow.jpg",
-    features: [
-      "Trang Tổng quan dạng lịch bóc: số đã chi hôm nay, lịch tháng tô màu theo mức chi, nhận xét nhanh về chi tiêu.",
-      "Tổng quan số dư, thu nhập, chi tiêu, tiết kiệm; biểu đồ 6 tháng, ngân sách và các khoản sắp tới.",
-      "Thêm, sửa, xoá thu – chi có hoàn tác; lịch sử giao dịch tìm kiếm không dấu, lọc và sắp xếp.",
-      "Danh mục tuỳ chỉnh biểu tượng, màu; ngân sách theo tháng và theo danh mục, cảnh báo sắp hết / vượt.",
-      "Chi cố định hằng tuần / tháng / năm, tự ghi nhận giao dịch khi đến hạn.",
-      "Báo cáo theo ngày, tháng, danh mục, so sánh với kỳ trước; mỗi biểu đồ có dạng bảng đi kèm.",
-      "Tìm kiếm nhanh ⌘K, giao diện sáng / tối, xuất CSV, PDF, JSON để sao lưu và khôi phục.",
-      "Nhiều tài khoản (tiền mặt, ngân hàng, ví điện tử, thẻ), chuyển tiền giữa các tài khoản.",
-      "Mục tiêu tiết kiệm: nạp / rút, theo dõi tiến độ, tính số tiền cần góp mỗi tháng.",
-    ],
-    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "localStorage"],
-  },
-  {
-    tag: "Ứng dụng quản lý",
     title: "TaskFlow",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
     image: "projects/taskflow.jpg",
@@ -204,39 +302,6 @@ export const itPersonalProjects = [
   },
   {
     tag: "Ứng dụng quản lý",
-    title: "CenterX",
-    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    link: "https://centerx-cyan.vercel.app",
-    image: "projects/centerx.jpg",
-    desc: "Vận hành trung tâm giáo dục ngoài giờ trọn gói: lớp học, điểm danh, học phí, công nợ và cổng thông tin riêng cho phụ huynh.",
-    features: [
-      "Điểm danh theo buổi: tự cộng buổi đã dạy, tính % chuyên cần, vắng thì tạo yêu cầu học bù và báo phụ huynh.",
-      "Cổng phụ huynh: lịch học, điểm danh, học bạ, ảnh lớp, học phí và nhắn tin với giáo viên.",
-      "Học phí: gói học, hoá đơn, công nợ tự tính quá hạn, thu nhiều lần, in phiếu thu; sổ thu – chi theo tháng, xuất CSV.",
-      "Phân quyền 5 vai trò (Admin, Quản lý, Giáo viên, Tư vấn viên, Phụ huynh), kiểm tra quyền ở server; nhật ký thao tác trước / sau.",
-      "Bảo mật: mật khẩu bcrypt, JWT trong cookie httpOnly, giới hạn đăng nhập sai, bắt đổi mật khẩu lần đầu.",
-      "Lịch làm việc theo tuần (lịch dạy, ca làm, lịch hẹn), tự sinh các buổi còn lại của lớp theo lịch cố định.",
-      "Chuyển học viên học thử thành học viên chính thức: tạo hồ sơ, xếp lớp và hoá đơn học phí.",
-      "Báo cáo học viên, chuyển đổi học thử, chuyên cần, thu – chi, công nợ, giờ dạy; sao lưu CSDL tự động hằng ngày.",
-      "Tài liệu theo lớp, tài liệu chung và nội bộ; thông báo trong ứng dụng kèm hàng đợi SMS / Zalo cho phụ huynh.",
-    ],
-    tools: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "JWT",
-      "bcrypt",
-      "Docker Compose",
-      "Caddy",
-      "Vercel",
-      "Neon",
-      "Node Test Runner",
-    ],
-  },
-  {
-    tag: "Ứng dụng quản lý",
     title: "ClassHub",
     repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
     desc: "Sổ chủ nhiệm điện tử: điểm rèn luyện, thi đua tổ, vi phạm và báo bài, đồng bộ tức thì trên mọi thiết bị.",
@@ -265,71 +330,6 @@ export const itPersonalProjects = [
       "Đăng nhập JWT, mật khẩu mã hoá bcrypt; phân quyền kiểm tra cả ở API.",
     ],
     tools: ["React 19", "Vite", "Ant Design", "React Router", "Recharts", "Node.js", "Express", "Prisma", "PostgreSQL", "JWT", "bcrypt", "Docker Compose"],
-  },
-  {
-    tag: "Website giới thiệu",
-    title: "HeritageGo Hội An",
-    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    desc: "Hướng dẫn viên thuyết minh 5 ngôn ngữ cho Làng gốm Thanh Hà và Làng rau Trà Quế — công trình Chuyển đổi số của tuổi trẻ ĐH Đông Á.",
-    link: "https://huongdanvien.tuoitredaihocdonga.org.vn",
-    image: "projects/heritagego.jpg",
-    features: [
-      "Thuyết minh thu sẵn 5 ngôn ngữ (Việt, Anh, Trung, Nhật, Hàn), khoảng 189 phút âm thanh cho hai làng nghề.",
-      "Nghe từng mục hoặc toàn bài; tự mở và cuộn tới mục đang đọc, đổi ngôn ngữ vẫn nghe tiếp đúng mục.",
-      "Điều khiển từ màn hình khóa, tai nghe (Media Session) và phím tắt.",
-      "Trình phát cố định: tua, chỉnh tốc độ 0,75×–1,5×, tự chuyển mục, nhớ chỗ đang nghe khi mở lại trang.",
-      "Thư viện ảnh phóng to, vuốt chuyển ảnh; bản đồ Google Maps có nút chỉ đường.",
-      "Nhạc nền acoustic phát lặp, tự tạm dừng khi chuyển tab, bật/tắt và ghi nhớ lựa chọn.",
-      "Nút liên hệ Zalo / Gọi điện, màu sắc riêng cho từng làng, hiển thị tốt trên điện thoại.",
-    ],
-    tools: ["React 18", "Vite 5", "Web Audio API", "Media Session API", "VieNeu-TTS", "CosyVoice 2", "Whisper", "FFmpeg", "Google Maps"],
-  },
-  {
-    tag: "Website bán hàng",
-    title: "NexTech",
-    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    image: "projects/nextech.jpg",
-    desc: "Giao diện cửa hàng điện thoại và phụ kiện với mô hình điện thoại 3D, đi trọn luồng từ chọn máy, giỏ hàng đến tra cứu đơn.",
-    features: [
-      "Mô hình điện thoại 3D dựng bằng Three.js ngay ở đầu trang.",
-      "Cửa hàng lọc theo danh mục, thương hiệu, khoảng giá; tìm kiếm và 6 kiểu sắp xếp, bộ lọc lưu trên đường dẫn.",
-      "Trang sản phẩm chọn màu, dung lượng; giá tự đổi theo dung lượng.",
-      "Giỏ hàng, mã giảm giá, chọn cách giao hàng và thanh toán, đặt đơn và tra cứu đơn.",
-      "Danh sách yêu thích, tài khoản, tin tức, hỏi đáp và các trang chính sách.",
-      "Bản demo frontend: sản phẩm mẫu, giỏ hàng và đơn hàng lưu trên trình duyệt, chưa có thanh toán thật.",
-    ],
-    tools: ["React 18", "Vite", "React Router", "Three.js", "React Three Fiber", "localStorage"],
-  },
-  {
-    tag: "Website du lịch",
-    title: "TripNest",
-    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    image: "projects/tripnest.jpg",
-    desc: "Website tour du lịch Việt Nam: tìm tour, xem lịch trình từng ngày, đặt chỗ và tự tra cứu hoặc hủy đơn.",
-    features: [
-      "Tìm tour và điểm đến không cần gõ dấu; lọc theo vùng miền, thời gian, giá và sắp xếp.",
-      "Trang tour có thư viện ảnh, lịch trình từng ngày, dịch vụ bao gồm và chọn số khách.",
-      "Đặt tour: kiểm tra thông tin nhập, tính giá người lớn / trẻ em và tiền cọc, cấp mã đơn.",
-      "Tra cứu đơn bằng mã và số điện thoại; hủy đơn có báo mức hoàn tiền theo số ngày còn lại.",
-      "Tour yêu thích, trang điểm đến, blog, chính sách và liên hệ.",
-      "Bản demo frontend: tour mẫu, đơn đặt lưu trên trình duyệt, chưa có thanh toán thật.",
-    ],
-    tools: ["React 19", "Vite", "React Router", "localStorage"],
-  },
-  {
-    tag: "Website giới thiệu",
-    title: "Momentia",
-    repo: "", // link GitHub mã nguồn, để trống thì ẩn nút
-    image: "projects/momentia.jpg",
-    desc: "Website studio chụp ảnh cưới: bộ sưu tập ảnh, bảng giá theo gói, cẩm nang cưới và form đặt lịch.",
-    features: [
-      "Bộ sưu tập lọc theo thể loại, xem ảnh phóng to và chuyển ảnh bằng phím mũi tên.",
-      "Bảng giá 3 gói chụp, dịch vụ lẻ và chính sách; bấm chọn gói thì form đặt lịch điền sẵn gói đó.",
-      "Form đặt lịch kiểm tra số điện thoại, email, ngày cưới rồi mở ứng dụng email với nội dung soạn sẵn.",
-      "Cẩm nang cưới, quy trình làm việc, câu hỏi thường gặp, bản đồ và nút gọi / Zalo.",
-      "Toàn bộ nội dung nằm trong một file dữ liệu để dễ thay; hiện dùng thông tin studio và ảnh mẫu.",
-    ],
-    tools: ["React 18", "Vite", "React Router", "CSS"],
   },
 ];
 
