@@ -22,12 +22,17 @@ Toàn bộ nằm trên **một trang**, phong cách **terminal / dev log** nền
 
 | Dự án | Mô tả ngắn | Công nghệ chính |
 |---|---|---|
-| **PersonalAIAgentPro** | Trợ lý AI cá nhân: chat có RAG trích nguồn, AI Agent chờ duyệt, kho kiến thức, công việc | React 19, NestJS, PostgreSQL, Qdrant, Claude / OpenAI API |
+| **NexTech** | Giao diện cửa hàng điện thoại có mô hình 3D | React 18, Three.js |
+| **TripNest** | Website tour du lịch, đặt tour và tra cứu đơn | React 19, React Router |
+| **Momentia** | Website studio chụp ảnh cưới | React 18, React Router |
+| **HeritageGo Hội An** | Hướng dẫn viên trực tuyến, thuyết minh 5 ngôn ngữ · [xem website](https://huongdanvien.tuoitredaihocdonga.org.vn) | React 18, Web Audio API, Media Session API |
 | **FinFlow** | Quản lý chi tiêu cá nhân chạy hoàn toàn trên trình duyệt · [xem website](https://quan-ly-chi-tieu-gilt.vercel.app/#/dashboard) | React, TypeScript, Recharts |
+| **CenterX** | Quản lý trung tâm giáo dục ngoài giờ, có cổng phụ huynh | React, Express, PostgreSQL, Vercel |
+| **PersonalAIAgentPro** | Trợ lý AI cá nhân: chat có RAG trích nguồn, AI Agent chờ duyệt, kho kiến thức, công việc | React 19, NestJS, PostgreSQL, Qdrant, Claude / OpenAI API |
+| **VietHeritage AI** | Trợ lý di sản Hội An: nhận diện di tích, đọc chữ Hán, hỏi đáp có nguồn · [mã nguồn](https://github.com/kencongtu24-max/VietHeritageAI) | FastAPI, Gemini, Google ADK |
+| **Viết chữ Hán** | Nhận diện chữ Hán viết tay, tra âm Hán-Việt (đề tài NCKH sinh viên) | Expo, FastAPI, PyTorch, ONNX Runtime |
 | **TaskFlow** | Quản lý dự án và công việc, Kanban, phân quyền 4 vai trò | Django 5.2, Bootstrap 5 |
 | **UniManage** | Quản lý sinh viên toàn trường cho 8 vai trò | React 19, Express, Prisma, PostgreSQL |
-| **CenterX** | Quản lý trung tâm giáo dục ngoài giờ, có cổng phụ huynh | React, Express, PostgreSQL, Vercel |
-| **HeritageGo Hội An** | Hướng dẫn viên trực tuyến, thuyết minh 5 ngôn ngữ · [xem website](https://huongdanvien.tuoitredaihocdonga.org.vn) | React 18, Web Audio API, Media Session API |
 
 ![Phần Dự án](docs/screenshots/projects.jpg)
 
