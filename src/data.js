@@ -19,22 +19,23 @@ export const education = [
 export const itSkills = [
   {
     cat: "Frontend",
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vite", "Tailwind CSS", "Bootstrap", "React Router", "Recharts"],
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vite", "Tailwind CSS", "Bootstrap", "Ant Design", "React Router", "Recharts", "Three.js"],
   },
+  { cat: "Mobile", items: ["React Native", "Expo", "PWA"] },
   {
     cat: "Backend",
-    items: ["Node.js", "Express", "NestJS", "Python", "Django", "Java", "Spring Boot", "Prisma", "TypeORM", "REST API", "JWT"],
+    items: ["Node.js", "Express", "NestJS", "Python", "Django", "FastAPI", "Java", "Spring Boot", "Prisma", "TypeORM", "REST API", "JWT"],
   },
-  { cat: "Database", items: ["PostgreSQL", "MySQL", "SQL Server", "Qdrant"] },
+  { cat: "Database", items: ["PostgreSQL", "MySQL", "SQL Server", "SQLite", "Cloud Firestore", "Qdrant"] },
   {
     cat: "DevOps",
     items: ["Docker", "Nginx", "Caddy", "Cloudflare Tunnel", "Vercel", "Render", "GitHub Actions"],
   },
-  { cat: "Testing", items: ["Playwright", "Node Test Runner", "Django Test"] },
+  { cat: "Testing", items: ["Playwright", "Node Test Runner", "Django Test", "pytest"] },
   { cat: "Tools", items: ["Git", "GitHub", "FFmpeg"] },
   {
     cat: "AI",
-    items: ["Claude API", "OpenAI API", "RAG", "AI Agent", "Whisper", "VieNeu-TTS", "CosyVoice"],
+    items: ["Claude API", "OpenAI API", "Gemini", "Google ADK", "RAG", "AI Agent", "PyTorch", "ONNX Runtime", "Whisper", "VieNeu-TTS", "CosyVoice"],
   },
 ];
 

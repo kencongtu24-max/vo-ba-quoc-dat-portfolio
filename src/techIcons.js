@@ -1,4 +1,5 @@
 import {
+  siAntdesign,
   siBootstrap,
   siCaddy,
   siClaude,
@@ -10,6 +11,7 @@ import {
   siExpress,
   siFastapi,
   siFfmpeg,
+  siFirebase,
   siGit,
   siGithub,
   siGithubactions,
@@ -21,6 +23,7 @@ import {
   siJsonwebtokens,
   siKaggle,
   siLeaflet,
+  siMysql,
   siNestjs,
   siNginx,
   siNodedotjs,
@@ -29,6 +32,7 @@ import {
   siPostgresql,
   siPrisma,
   siPython,
+  siPytest,
   siPytorch,
   siQdrant,
   siReact,
@@ -88,6 +92,10 @@ const RULES = [
   [/^onnx/i, siOnnx],
   [/^sqlite/i, siSqlite],
   [/^kaggle/i, siKaggle],
+  [/^ant design/i, siAntdesign],
+  [/^(firebase|cloud firestore)/i, siFirebase],
+  [/^mysql/i, siMysql],
+  [/^pytest/i, siPytest],
   [/^three\.js/i, siThreedotjs],
 ];
 
