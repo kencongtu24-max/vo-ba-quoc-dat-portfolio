@@ -345,7 +345,7 @@ export const contacts = [
 export const experience = [
   "Tự xây dựng các ứng dụng web hoàn chỉnh từ thiết kế, frontend, backend đến triển khai: trợ lý AI, quản lý chi tiêu, quản lý dự án, quản lý sinh viên, quản lý trung tâm đào tạo, khoá học trực tuyến.",
   "Nghiên cứu khoa học sinh viên: huấn luyện và so sánh 6 mô hình CNN nhận diện chữ Hán viết tay, làm ứng dụng tra âm Hán-Việt cho người học tiếng Trung.",
-  "Trưởng nhóm 2 người làm VietHeritage AI tại Hackathon GDG DevFest Miền Trung 2026 — trợ lý di sản cho phố cổ Hội An, phụ trách Backend / AI.",
+  "Trưởng nhóm VietHeritage AI tại Hackathon GDG DevFest Miền Trung 2026 — trợ lý di sản cho phố cổ Hội An, phụ trách Backend / AI.",
   "Cùng một bạn thiết kế và phát triển HeritageGo Hội An — công trình thanh niên Chuyển đổi số, thuyết minh 5 ngôn ngữ cho hai làng nghề.",
 ];
 
